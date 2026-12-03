@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "企业资料治理：共享权限边界",
+    "locale": "zh-CN",
+    "output": ".archify/architecture-governance-20261203-084600/governance.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:copypasteltd/data-governance-MCP.git",
+      "revision": "c9da4f92ac66938779020f9d6cbf127369612c0f",
+      "link_mode": "local-only"
+    }
+  },
+  "components": [
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "APP / Admin",
+      "sublabel": "同一 React Web 构建",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        180,
+        68
+      ],
+      "sources": [
+        {
+          "path": "apps/web/src/dashboard.tsx",
+          "line": 30,
+          "end_line": 55,
+          "label": "角色视图"
+        }
+      ]
+    },
+    {
+      "id": "extension",
+      "type": "frontend",
+      "label": "Chrome MV3",
+      "sublabel": "主动采集 / 个人授权",
+      "pos": [
+        40,
+        260
+      ],
+      "size": [
+        180,
+        68
+      ],
+      "sources": [
+        {
+          "path": "apps/extension/src/options.tsx",
+          "line": 14,
+          "end_line": 21,
+          "label": "扩展权限与流程"
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "type": "external",
+      "label": "MCP 客户端",
+      "sublabel": "独立 /mcp 受众",
+      "pos": [
+        40,
+        480
+      ],
+      "size": [
+        180,
+        68
+      ],
+      "sources": [
+        {
+          "path": "apps/server/src/mcp.ts",
+          "line": 1,
+          "end_line": 20,
+          "label": "标准MCP入口"
+        }
+      ]
+    },
+    {
+      "id": "server",
+      "type": "backend",
+      "label": "Node / Fastify",
+      "sublabel": "同源 Web、API 与 MCP",
+      "pos": [
+        350,
+        260
+      ],
+      "size": [
+        190,
+        80
+      ],
+      "sources": [
+        {
+          "path": "apps/server/src/app.ts",
+          "line": 65,
+          "end_line": 100,
+          "label": "入口注册"
+        },
+        {
+          "path": "apps/server/src/identity.ts",
+          "line": 12,
+          "end_line": 20,
+          "label": "API/MCP受众"
+        }
+      ]
+    },
+    {
+      "id": "pdp",
+      "type": "security",
+      "label": "当前权限检查",
+      "sublabel": "租户 / 版本 / 来源 / 渠道",
+      "pos": [
+        680,
+        260
+      ],
+      "size": [
+        190,
+        80
+      ],
+      "sources": [
+        {
+          "path": "apps/server/src/authz.ts",
+          "line": 1,
+          "end_line": 25,
+          "label": "共享授权"
+        },
+        {
+          "path": "apps/server/src/content.ts",
+          "line": 999,
+          "end_line": 1014,
+          "label": "保留与引用检查"
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "RLS、版本、任务与审计",
+      "pos": [
+        1010,
+        260
+      ],
+      "size": [
+        180,
+        80
+      ],
+      "sources": [
+        {
+          "path": "apps/server/src/db.ts",
+          "line": 1,
+          "end_line": 24,
+          "label": "租户事务"
+        },
+        {
+          "path": "migrations/001_initial.sql",
+          "line": 47,
+          "end_line": 72,
+          "label": "状态与RLS"
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "type": "backend",
+      "label": "进程内任务",
+      "sublabel": "租约 / 原生解析子进程",
+      "pos": [
+        350,
+        480
+      ],
+      "size": [
+        190,
+        80
+      ],
+      "sources": [
+        {
+          "path": "apps/server/src/app.ts",
+          "line": 108,
+          "end_line": 112,
+          "label": "调度生命周期"
+        },
+        {
+          "path": "apps/server/src/jobs.ts",
+          "line": 43,
+          "end_line": 72,
+          "label": "任务运行"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "type": "database",
+      "label": "本地资料与衍生物",
+      "sublabel": "准确版本 / 清单 / 暂存",
+      "pos": [
+        680,
+        480
+      ],
+      "size": [
+        190,
+        80
+      ],
+      "sources": [
+        {
+          "path": "apps/server/src/content.ts",
+          "line": 281,
+          "end_line": 308,
+          "label": "准确版本写入"
+        },
+        {
+          "path": "apps/server/src/local-purge.ts",
+          "line": 9,
+          "end_line": 31,
+          "label": "准确路径清理"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "type": "cloud",
+      "label": "OSS / R2 / S3",
+      "sublabel": "外部对象桶：需实际验收",
+      "pos": [
+        1010,
+        480
+      ],
+      "size": [
+        180,
+        80
+      ],
+      "sources": [
+        {
+          "path": "apps/server/src/storage/index.ts",
+          "line": 7,
+          "end_line": 9,
+          "label": "存储引擎"
+        },
+        {
+          "path": "apps/server/src/storage/adapters.ts",
+          "line": 1,
+          "end_line": 22,
+          "label": "厂商适配器"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "web-request",
+      "from": "web",
+      "to": "server",
+      "label": "同源会话"
+    },
+    {
+      "id": "extension-request",
+      "from": "extension",
+      "to": "server",
+      "label": "API + PKCE"
+    },
+    {
+      "id": "mcp-request",
+      "from": "mcp",
+      "to": "server",
+      "label": "MCP + OAuth"
+    },
+    {
+      "id": "current-policy",
+      "from": "server",
+      "to": "pdp",
+      "label": "每次重新鉴权",
+      "variant": "security"
+    },
+    {
+      "id": "tenant-tx",
+      "from": "pdp",
+      "to": "database",
+      "label": "租户事务",
+      "variant": "security"
+    },
+    {
+      "id": "async-jobs",
+      "from": "server",
+      "to": "jobs",
+      "label": "有界准入",
+      "variant": "dashed"
+    },
+    {
+      "id": "owned-bytes",
+      "from": "jobs",
+      "to": "local",
+      "label": "准确清单"
+    },
+    {
+      "id": "read-version",
+      "from": "pdp",
+      "to": "local",
+      "label": "当前可用版本"
+    },
+    {
+      "id": "cloud-adapter",
+      "from": "local",
+      "to": "cloud",
+      "label": "固定身份适配"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "一个进程，不是微服务拆分",
+      "items": [
+        "APP 与 Admin 共用 Web 产物；扩展和 MCP 使用不同 OAuth 受众。",
+        "任务与资料出口复用当前权限、版本和来源检查；菜单显示不等于授权。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "默认关闭及未验收范围",
+      "items": [
+        "SSO/MFA、AI/OCR、组织同步和自动化等增强按显式配置启用，不画成必需外部服务。",
+        "当前源码为部分验收：31项定向回归未全通过；Linux、真实模型、三云与生产SLA待验。"
+      ]
+    }
+  ]
+}

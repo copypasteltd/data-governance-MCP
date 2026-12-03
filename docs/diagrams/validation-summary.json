@@ -1,0 +1,33 @@
+{
+  "schema": "data-governance-diagram-validation/v1",
+  "archify": {
+    "installed_version": "3.2.0",
+    "pinned_revision": "c9da4f92ac66938779020f9d6cbf127369612c0f",
+    "all_gates_passed": true,
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "visual_review": "architecture-preview.png visually inspected by root; all4automatedgates passed separately"
+  },
+  "drawio": {
+    "editable_xml": true,
+    "native_export": false,
+    "renderer": "limited local XML rendition, Draw.io CLI unavailable",
+    "browser_rendered": true,
+    "visual_preview": "drawio-preview.png"
+  },
+  "roadmap": {
+    "estimated": true,
+    "anchor": "2026-12-03",
+    "timezone": "Asia/Taipei",
+    "official_mermaid_parse": true,
+    "renderer": "Mermaid11 publicmodule",
+    "preview": "roadmap-preview.png"
+  },
+  "screenshots": [
+    "architecture-preview.png"
+  ]
+}

@@ -1,0 +1,19 @@
+gantt
+    title ESTIMATE 估算 - publication only / 仅仓库发布准备 - Asia Taipei
+    dateFormat YYYY-MM-DD
+    axisFormat %m-%d
+    todayMarker off
+    section Publication / 发布准备
+        Kickoff 估算起点 :milestone, kickoff, 2026-12-03, 0d
+        Scope and evidence 范围与证据 :crit, scope, after kickoff, 1d
+        Docs and editable diagrams 文档与可编辑图 :crit, docs, after scope, 1d
+        Media and captions 媒体与说明 :media, after scope, 1d
+        Offline verification 离线核验 :crit, verify, after docs media, 1d
+        Earliest review-ready 最早可供评审 :milestone, earliest, after verify, 0d
+        Review and repair allowance 评审修订预留 :buffer, after earliest, 1d
+        Publication authorization checkpoint 发布授权检查点 :milestone, authcheck, after buffer, 0d
+        Push window if authorized 授权后的推送窗口 :push, after authcheck, 1d
+        Estimated window ends 估算窗口结束 :milestone, windowend, after push, 0d
+    section Product gate planning / 产品门槛规划
+        Record open gates 登记未完成门槛 :gates, 2026-12-03, 1d
+        Authorization review only 仅授权评审 :milestone, gatereview, after gates, 0d

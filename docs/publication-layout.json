@@ -1,0 +1,40 @@
+{
+  "schema": "data-governance-publication-layout/v1",
+  "origin": "git@github.com:copypasteltd/data-governance-MCP.git",
+  "source_branch": "main",
+  "perspective_branches": [
+    "docs",
+    "app",
+    "admin",
+    "extension",
+    "server"
+  ],
+  "full_source_in_every_branch": true,
+  "allowed_perspective_delta": [
+    "README.md",
+    "README.en.md",
+    "PUBLICATION_VIEW.json"
+  ],
+  "canonical_source_version": "v2.16-partial",
+  "baseline_commit": "c9da4f92ac66938779020f9d6cbf127369612c0f",
+  "local_layout": "Sibling worktrees under data-governance-MCP-publication/<branch>",
+  "readme_languages": [
+    "zh-CN",
+    "en"
+  ],
+  "media": {
+    "screenshots": 13,
+    "videos": 4,
+    "gifs": 4,
+    "synthetic_fixture": true,
+    "actual_MV3_unauthenticated": true,
+    "illustrative_fps": 2
+  },
+  "diagram_types": [
+    "Archify interactive architecture",
+    "editable Draw.io architecture",
+    "Mermaid estimated Gantt roadmap"
+  ],
+  "product_acceptance": "partial: targeted31=21passed9failed1cancelled",
+  "automatic_schedule_created": false
+}

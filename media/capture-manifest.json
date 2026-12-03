@@ -1,0 +1,168 @@
+{
+  "schema": "ekg-publication-media/v2",
+  "recorded_at": "2026-12-03T00:54:47.861Z",
+  "synthetic": true,
+  "seeded_state": "Isolated synthetic fixtures for documentation only, not end-to-end business acceptance.",
+  "recording_method": "Real browser viewport JPEG samples at up to2fps, encoded in captured order at2fps as WebM and GIF. Timing illustrative; no audio or credentials recorded. No native Playwright video encoder claim.",
+  "items": [
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/app-overview.png",
+      "url_path": "/app/overview",
+      "heading": "你好，陈知 · 资料协作者",
+      "actual_ui": true,
+      "bytes": 95107,
+      "sha256": "27a376411f333bb81186e759d04e46a45cdb33302daf0404ccf380aa66fc3a78"
+    },
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/app-library.png",
+      "url_path": "/app/files",
+      "heading": "文件资料",
+      "actual_ui": true,
+      "bytes": 84864,
+      "sha256": "130f01d66011867197f3692d147fed91eec45434d6ea6723b2a9fcd1df146693"
+    },
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/app-search.png",
+      "url_path": "/app/search",
+      "heading": "检索与引用",
+      "actual_ui": true,
+      "bytes": 78905,
+      "sha256": "3d5ccb08fa8b9503f363a248a2043b255d93e7c9d2cf7f99e214c40135e9b7c1"
+    },
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/app-search-results.png",
+      "actual_ui": true,
+      "bytes": 106078,
+      "sha256": "42b10440686aad43829b3cc2693fb10710ddc9ad0008d980322fbb2d3bdbd220"
+    },
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/app-upload.png",
+      "url_path": "/app/upload",
+      "heading": "贡献资料",
+      "actual_ui": true,
+      "bytes": 96908,
+      "sha256": "4b1caf25e466e37b6cc08e6b4557544dfa9a7d306656b6199f19fcf5e55795eb"
+    },
+    {
+      "kind": "video",
+      "surface": "app",
+      "path": "media/videos/app-walkthrough.webm",
+      "real_ui_recording": true,
+      "frame_count": 21,
+      "fps": 2,
+      "silent": true,
+      "bytes": 474627,
+      "sha256": "442a57639b337e63345d35c7f2ef9f7515ce9ffccf1dbd89179f5ea49147309a"
+    },
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/admin-spaces.png",
+      "url_path": "/app/spaces",
+      "heading": "空间管理",
+      "actual_ui": true,
+      "bytes": 70423,
+      "sha256": "209a1c06c25f903cb40511968d3e324d91d61b73c397b05a095cbe5ceceff5dd"
+    },
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/admin-members.png",
+      "url_path": "/app/members",
+      "heading": "企业成员",
+      "actual_ui": true,
+      "bytes": 90633,
+      "sha256": "3fb15bdbbcd33bc346583de21ef932e245d2f62cdd144ff5140479b263465d05"
+    },
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/admin-emergency.png",
+      "url_path": "/app/emergency",
+      "heading": "紧急暂停控制台",
+      "actual_ui": true,
+      "bytes": 75735,
+      "sha256": "8ddc0f461be54e675f8361c4598fb1236c427872699ef5fe654e73d9da6b8507"
+    },
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/admin-enhancements.png",
+      "url_path": "/app/enhancements",
+      "heading": "企业可选增强设置",
+      "actual_ui": true,
+      "bytes": 111977,
+      "sha256": "46dbb0dfd54bcba4768816ed06c1c3104ac9e233c85c2f29a37bbf9ed138b3c6"
+    },
+    {
+      "kind": "video",
+      "surface": "admin",
+      "path": "media/videos/admin-walkthrough.webm",
+      "real_ui_recording": true,
+      "frame_count": 16,
+      "fps": 2,
+      "silent": true,
+      "bytes": 383535,
+      "sha256": "8b6bbb12ae818eb2b0346089eb7d6c9cc0062907d30b8ad8c153c7b9119eab9a"
+    },
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/admin-platform-tenants.png",
+      "url_path": "/admin/tenants",
+      "heading": "企业管理",
+      "actual_ui": true,
+      "bytes": 54860,
+      "sha256": "aa3640575a32925d3716dc8f87303b5c66931acdfebce73c7745676aed4ee71d"
+    },
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/admin-platform-requests.png",
+      "url_path": "/admin/demo-requests",
+      "heading": "演示申请",
+      "actual_ui": true,
+      "bytes": 45616,
+      "sha256": "58b34973982c73c5764d8af740c6c352e4434fdd4a84dfbef3221dfde53e82d4"
+    },
+    {
+      "kind": "video",
+      "surface": "platform",
+      "path": "media/videos/platform-walkthrough.webm",
+      "real_ui_recording": true,
+      "frame_count": 7,
+      "fps": 2,
+      "silent": true,
+      "bytes": 129531,
+      "sha256": "d5ba88d3db42f054cad55f0c2591c36ae894a620f8f4def65de5dc6ef769cf97"
+    },
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/extension-options.png",
+      "actual_MV3": true,
+      "authenticated": false,
+      "bytes": 83806,
+      "sha256": "75ecfc6dda9a14ffa6670777d2d414662ba7925ae7ca6ba653725f3f4b200e3d"
+    },
+    {
+      "kind": "screenshot",
+      "path": "media/screenshots/extension-sidepanel.png",
+      "actual_MV3": true,
+      "authenticated": false,
+      "bytes": 54421,
+      "sha256": "cfefa2702aa35b48d8b2e66c2cb0e63731c69d0409159e352655f83e6b7e5112"
+    },
+    {
+      "kind": "video",
+      "surface": "extension",
+      "path": "media/videos/extension-walkthrough.webm",
+      "real_ui_recording": true,
+      "frame_count": 9,
+      "fps": 2,
+      "silent": true,
+      "bytes": 313626,
+      "sha256": "0ee3d945f8c9b5e1da5cc9792d5e9f07ac6add73c714df5a05ed4ea3bd063e5f"
+    }
+  ],
+  "warnings": [],
+  "extension_scope": "Actual unpacked development MV3 worker/options/sidepanel; unauthenticated UI only. No OAuth/grant/activeTab/upload/store acceptance claim."
+}

@@ -1,0 +1,28 @@
+{
+  "profile": "architecture",
+  "errors": 0,
+  "warnings": 3,
+  "findings": [
+    {
+      "rule": "no-orphans",
+      "severity": "warning",
+      "subject": "diagram-title",
+      "message": "Enterprise knowledge platform / 企业文件权限知识管理体系\nSource-backed logical architecture / 源码支持的逻辑架构 is disconnected",
+      "fix": "connect it or mark properties.intentional_orphan=true"
+    },
+    {
+      "rule": "no-orphans",
+      "severity": "warning",
+      "subject": "legend",
+      "message": "Legend / 图例: Blue 蓝 = internal modules / 内部模块  |  Orange 橙 = entry / 入口  |  Purple 紫 = policy / 权限\nGreen 绿 = persistence / 持久化  |  Grey 灰 = clients and configured options / 客户端与配置选项\nArrows = logical calls / 箭头为逻辑调用; dashed = optional / 虚线为可选; enclosed modules share one process / 框内模块同属一个进程 is disconnected",
+      "fix": "connect it or mark properties.intentional_orphan=true"
+    },
+    {
+      "rule": "no-orphans",
+      "severity": "warning",
+      "subject": "caption",
+      "message": "PostgreSQL 17 is the specified native deployment target; no runtime version probe. / PostgreSQL 17 为指定原生部署目标，未查询运行版本。\nAI defaults OFF; storage capabilities vary by provider. This diagram is not acceptance evidence. / AI 默认关闭；各存储能力有差异；架构图不代表验收通过。 is disconnected",
+      "fix": "connect it or mark properties.intentional_orphan=true"
+    }
+  ]
+}

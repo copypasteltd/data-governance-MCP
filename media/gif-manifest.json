@@ -1,0 +1,47 @@
+{
+  "schema": "ekg-publication-gif/v1",
+  "items": [
+    {
+      "path": "media/gifs/app-walkthrough.gif",
+      "source_frames": 21,
+      "width": 960,
+      "height": 640,
+      "duration_per_frame_ms": 500,
+      "timing": "2fps sampled real viewport, illustrative timing",
+      "bytes": 877818,
+      "sha256": "39267dff9596b4cbcbea7a2403f207901eaeadf56f09b7978e9bac2bde7c47f8"
+    },
+    {
+      "path": "media/gifs/admin-walkthrough.gif",
+      "source_frames": 16,
+      "width": 960,
+      "height": 640,
+      "duration_per_frame_ms": 500,
+      "timing": "2fps sampled real viewport, illustrative timing",
+      "bytes": 448383,
+      "sha256": "0c07e75026967406f8abc1207106ecf1ef9bd86ebe1120adb62acbd49b2c0543"
+    },
+    {
+      "path": "media/gifs/platform-walkthrough.gif",
+      "source_frames": 7,
+      "width": 960,
+      "height": 640,
+      "duration_per_frame_ms": 500,
+      "timing": "2fps sampled real viewport, illustrative timing",
+      "bytes": 106136,
+      "sha256": "24ff623314fe9fefa1d22a00041c38eefe073178752f861f2934bc0ba8763aaa"
+    },
+    {
+      "path": "media/gifs/extension-walkthrough.gif",
+      "source_frames": 9,
+      "width": 960,
+      "height": 640,
+      "duration_per_frame_ms": 500,
+      "timing": "2fps sampled real viewport, illustrative timing",
+      "bytes": 498755,
+      "sha256": "1d2d8257b45035472b297ddf17a8aa4df91c2f2aae8bb06eeaccba7ae9ac8755"
+    }
+  ],
+  "synthetic_fixture": true,
+  "not_product_acceptance": true
+}

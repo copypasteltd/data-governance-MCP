@@ -1,0 +1,142 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Enterprise Knowledge//Publication Estimate//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:ESTIMATE - Publication preparation
+X-WR-TIMEZONE:Asia/Taipei
+BEGIN:VEVENT
+UID:publication-estimate-kickoff-20261203@local.invalid
+DTSTAMP:20261203T004000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:ESTIMATE / 估算 - Kickoff 估算起点
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Local planning estimate only. Authorization required before ex
+ ternal action. No GA commitment.
+END:VEVENT
+BEGIN:VEVENT
+UID:publication-estimate-scope-20261203@local.invalid
+DTSTAMP:20261203T004000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:ESTIMATE / 估算 - Scope and evidence 范围与证据
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Local planning estimate only. Authorization required before ex
+ ternal action. No GA commitment.
+END:VEVENT
+BEGIN:VEVENT
+UID:publication-estimate-docs-20261203@local.invalid
+DTSTAMP:20261203T004000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:ESTIMATE / 估算 - Docs and editable diagrams 文档与可编辑
+ 图
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Local planning estimate only. Authorization required before ex
+ ternal action. No GA commitment.
+END:VEVENT
+BEGIN:VEVENT
+UID:publication-estimate-media-20261203@local.invalid
+DTSTAMP:20261203T004000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:ESTIMATE / 估算 - Media and captions 媒体与说明
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Local planning estimate only. Authorization required before ex
+ ternal action. No GA commitment.
+END:VEVENT
+BEGIN:VEVENT
+UID:publication-estimate-verify-20261203@local.invalid
+DTSTAMP:20261203T004000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:ESTIMATE / 估算 - Offline verification 离线核验
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Local planning estimate only. Authorization required before ex
+ ternal action. No GA commitment.
+END:VEVENT
+BEGIN:VEVENT
+UID:publication-estimate-earliest-20261203@local.invalid
+DTSTAMP:20261203T004000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:ESTIMATE / 估算 - Earliest review-ready 最早可供评审
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Local planning estimate only. Authorization required before ex
+ ternal action. No GA commitment.
+END:VEVENT
+BEGIN:VEVENT
+UID:publication-estimate-buffer-20261203@local.invalid
+DTSTAMP:20261203T004000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:ESTIMATE / 估算 - Review and repair allowance 评审修订预留
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Local planning estimate only. Authorization required before ex
+ ternal action. No GA commitment.
+END:VEVENT
+BEGIN:VEVENT
+UID:publication-estimate-authcheck-20261203@local.invalid
+DTSTAMP:20261203T004000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:ESTIMATE / 估算 - Publication authorization checkpoint 发布授
+ 权检查点
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Local planning estimate only. Authorization required before ex
+ ternal action. No GA commitment.
+END:VEVENT
+BEGIN:VEVENT
+UID:publication-estimate-push-20261203@local.invalid
+DTSTAMP:20261203T004000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:ESTIMATE / 估算 - Push window if authorized 授权后的推送
+ 窗口
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Local planning estimate only. Authorization required before ex
+ ternal action. No GA commitment.
+END:VEVENT
+BEGIN:VEVENT
+UID:publication-estimate-windowend-20261203@local.invalid
+DTSTAMP:20261203T004000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:ESTIMATE / 估算 - Estimated window ends 估算窗口结束
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Local planning estimate only. Authorization required before ex
+ ternal action. No GA commitment.
+END:VEVENT
+BEGIN:VEVENT
+UID:publication-estimate-gates-20261203@local.invalid
+DTSTAMP:20261203T004000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:ESTIMATE / 估算 - Record open gates 登记未完成门槛
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Local planning estimate only. Authorization required before ex
+ ternal action. No GA commitment.
+END:VEVENT
+BEGIN:VEVENT
+UID:publication-estimate-gatereview-20261203@local.invalid
+DTSTAMP:20261203T004000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:ESTIMATE / 估算 - Authorization review only 仅授权评审
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Local planning estimate only. Authorization required before ex
+ ternal action. No GA commitment.
+END:VEVENT
+END:VCALENDAR

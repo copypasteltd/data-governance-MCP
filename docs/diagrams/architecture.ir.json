@@ -1,0 +1,799 @@
+{
+  "schema": "drawio-skill/diagram-ir/v1",
+  "metadata": {
+    "title": "Enterprise knowledge platform / 企业权限知识平台",
+    "description": "Source-backed repository view. Logical modules inside one Fastify process; no distributed-service claim.",
+    "as_of": "2026-12-03",
+    "style_preset": "corporate",
+    "evidence_scope": "Six source files read directly plus separately identified lead-reviewed pointers; not a runtime audit.",
+    "runtime_target": {
+      "node": "24.x",
+      "postgresql": "17 native (user-specified deployment target; not probed)"
+    },
+    "source_files_read": [
+      "package.json",
+      "apps/server/src/app.ts",
+      "apps/server/src/config.ts",
+      "packages/contracts/src/index.ts",
+      "apps/server/src/storage/adapters.ts",
+      "migrations/001_initial.sql"
+    ],
+    "limitations": [
+      "PG17 is the specified target, not a version query.",
+      "PDP, React, MV3 and AI-default-off pointers were supplied by lead review.",
+      "No claim of all 35 complete, full production item 31 acceptance, secure erase or cross-host fencing."
+    ]
+  },
+  "nodes": [
+    {
+      "id": "web",
+      "label": "React APP / admin\nReact 应用与管理端",
+      "kind": "client",
+      "properties": {
+        "diagram_geometry": {
+          "x": 80,
+          "y": 130,
+          "width": 430,
+          "height": 110
+        }
+      },
+      "provenance": {
+        "path": "apps/web/package.json",
+        "line": 1,
+        "authority": "lead-reviewed-source"
+      },
+      "labels": {
+        "zh-CN": "React 应用与管理端",
+        "en": "React APP / admin"
+      }
+    },
+    {
+      "id": "extension",
+      "label": "Chrome MV3 extension\nChrome MV3 扩展",
+      "kind": "client",
+      "properties": {
+        "diagram_geometry": {
+          "x": 690,
+          "y": 130,
+          "width": 430,
+          "height": 110
+        }
+      },
+      "provenance": {
+        "path": "apps/extension/scripts/build.mjs",
+        "line": 1,
+        "authority": "lead-reviewed-source"
+      },
+      "labels": {
+        "zh-CN": "Chrome MV3 扩展",
+        "en": "Chrome MV3 extension"
+      }
+    },
+    {
+      "id": "mcp-client",
+      "label": "Standard MCP clients\n标准 MCP 客户端",
+      "kind": "client",
+      "properties": {
+        "diagram_geometry": {
+          "x": 1300,
+          "y": 130,
+          "width": 430,
+          "height": 110
+        }
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 100,
+        "authority": "direct-source"
+      },
+      "labels": {
+        "zh-CN": "标准 MCP 客户端",
+        "en": "Standard MCP clients"
+      }
+    },
+    {
+      "id": "server",
+      "label": "Node 24 · one Fastify application\n单一 Fastify 应用进程",
+      "kind": "container",
+      "properties": {
+        "diagram_geometry": {
+          "x": 60,
+          "y": 340,
+          "width": 1740,
+          "height": 520
+        },
+        "deployment_unit": "single-process"
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 40,
+        "authority": "direct-source"
+      },
+      "labels": {
+        "zh-CN": "单一 Fastify 应用进程",
+        "en": "Node 24 · one Fastify application"
+      }
+    },
+    {
+      "id": "auth",
+      "label": "Authentication + API / MCP entry\n认证与 API / MCP 入口",
+      "kind": "gateway",
+      "properties": {
+        "diagram_geometry": {
+          "x": 90,
+          "y": 400,
+          "width": 380,
+          "height": 110
+        },
+        "parent": "server"
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 65,
+        "authority": "direct-source"
+      },
+      "labels": {
+        "zh-CN": "认证与 API / MCP 入口",
+        "en": "Authentication + API / MCP entry"
+      }
+    },
+    {
+      "id": "pdp",
+      "label": "Shared PDP / 共享权限判定\nCurrent gates before reads\n读取前校验当前授权",
+      "kind": "security",
+      "properties": {
+        "diagram_geometry": {
+          "x": 620,
+          "y": 400,
+          "width": 450,
+          "height": 110
+        },
+        "parent": "server"
+      },
+      "provenance": {
+        "path": "apps/server/src/authz.ts",
+        "line": 144,
+        "authority": "lead-reviewed-source"
+      },
+      "labels": {
+        "zh-CN": "Current gates before reads / 读取前校验当前授权",
+        "en": "Shared PDP / 共享权限判定"
+      }
+    },
+    {
+      "id": "modules",
+      "label": "Content · storage · governance\n内容 · 存储 · 治理模块",
+      "kind": "service",
+      "properties": {
+        "diagram_geometry": {
+          "x": 1250,
+          "y": 400,
+          "width": 500,
+          "height": 110
+        },
+        "parent": "server"
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 85,
+        "authority": "direct-source"
+      },
+      "labels": {
+        "zh-CN": "内容 · 存储 · 治理模块",
+        "en": "Content · storage · governance"
+      }
+    },
+    {
+      "id": "jobs",
+      "label": "In-process jobs / 进程内任务\nLifecycle · archive · reconciliation\n生命周期 · 归档 · 对账",
+      "kind": "service",
+      "properties": {
+        "diagram_geometry": {
+          "x": 1250,
+          "y": 650,
+          "width": 500,
+          "height": 110
+        },
+        "parent": "server"
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 92,
+        "authority": "direct-source"
+      },
+      "labels": {
+        "zh-CN": "Lifecycle · archive · reconciliation / 生命周期 · 归档 · 对账",
+        "en": "In-process jobs / 进程内任务"
+      }
+    },
+    {
+      "id": "ai",
+      "label": "Optional AI / 可选 AI\nDefault OFF · explicit configuration\n默认关闭 · 须显式配置",
+      "kind": "external",
+      "properties": {
+        "diagram_geometry": {
+          "x": 620,
+          "y": 650,
+          "width": 450,
+          "height": 110
+        },
+        "parent": "server",
+        "optional": true,
+        "default": "off"
+      },
+      "provenance": {
+        "path": "apps/server/src/enhancement-config.ts",
+        "line": 1,
+        "authority": "lead-reviewed-source"
+      },
+      "labels": {
+        "zh-CN": "Default OFF · explicit configuration / 默认关闭 · 须显式配置",
+        "en": "Optional AI / 可选 AI"
+      }
+    },
+    {
+      "id": "adapters",
+      "label": "Storage adapters / 存储适配器\nS3 / OSS / R2 capability gates\n按提供方能力限制操作",
+      "kind": "service",
+      "properties": {
+        "diagram_geometry": {
+          "x": 90,
+          "y": 650,
+          "width": 380,
+          "height": 110
+        },
+        "parent": "server"
+      },
+      "provenance": {
+        "path": "apps/server/src/storage/adapters.ts",
+        "line": 78,
+        "authority": "direct-source"
+      },
+      "labels": {
+        "zh-CN": "S3 / OSS / R2 capability gates / 按提供方能力限制操作",
+        "en": "Storage adapters / 存储适配器"
+      }
+    },
+    {
+      "id": "pg",
+      "label": "Native PostgreSQL 17\nTenant FORCE RLS\n租户行级隔离",
+      "kind": "database",
+      "properties": {
+        "diagram_geometry": {
+          "x": 1250,
+          "y": 1010,
+          "width": 500,
+          "height": 120
+        }
+      },
+      "provenance": {
+        "path": "migrations/001_initial.sql",
+        "line": 48,
+        "authority": "direct-source"
+      },
+      "labels": {
+        "zh-CN": "Tenant FORCE RLS / 租户行级隔离",
+        "en": "Native PostgreSQL 17"
+      }
+    },
+    {
+      "id": "blob",
+      "label": "Local blob files\n本地二进制文件\nDATA_DIR + DB locators",
+      "kind": "database",
+      "properties": {
+        "diagram_geometry": {
+          "x": 90,
+          "y": 1010,
+          "width": 380,
+          "height": 120
+        }
+      },
+      "provenance": {
+        "path": "migrations/001_initial.sql",
+        "line": 20,
+        "authority": "direct-source"
+      },
+      "labels": {
+        "zh-CN": "本地二进制文件 / DATA_DIR + DB locators",
+        "en": "Local blob files"
+      }
+    },
+    {
+      "id": "object",
+      "label": "Configured object storage\n已配置的对象存储\nS3 / Alibaba OSS / Cloudflare R2",
+      "kind": "external",
+      "properties": {
+        "diagram_geometry": {
+          "x": 620,
+          "y": 1010,
+          "width": 450,
+          "height": 120
+        }
+      },
+      "provenance": {
+        "path": "packages/contracts/src/index.ts",
+        "line": 11,
+        "authority": "direct-source"
+      },
+      "labels": {
+        "zh-CN": "已配置的对象存储 / S3 / Alibaba OSS / Cloudflare R2",
+        "en": "Configured object storage"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "web-auth",
+      "source": "web",
+      "target": "auth",
+      "label": "APP / admin API",
+      "kind": "sync",
+      "properties": {
+        "points": [
+          [
+            295,
+            240
+          ],
+          [
+            295,
+            400
+          ]
+        ],
+        "ports": [
+          0.5,
+          1,
+          0.5,
+          0
+        ],
+        "label_position": [
+          210,
+          315
+        ],
+        "interpretation": "Logical relationship; not a separate service or runtime trace."
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 85,
+        "authority": "direct-source"
+      }
+    },
+    {
+      "id": "ext-auth",
+      "source": "extension",
+      "target": "auth",
+      "label": "HTTPS API",
+      "kind": "sync",
+      "properties": {
+        "points": [
+          [
+            905,
+            240
+          ],
+          [
+            905,
+            290
+          ],
+          [
+            400,
+            290
+          ],
+          [
+            400,
+            400
+          ]
+        ],
+        "ports": [
+          0.5,
+          1,
+          0.816,
+          0
+        ],
+        "label_position": [
+          600,
+          275
+        ],
+        "interpretation": "Logical relationship; not a separate service or runtime trace."
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 85,
+        "authority": "direct-source"
+      }
+    },
+    {
+      "id": "mcp-auth",
+      "source": "mcp-client",
+      "target": "auth",
+      "label": "/mcp",
+      "kind": "sync",
+      "properties": {
+        "points": [
+          [
+            1515,
+            240
+          ],
+          [
+            1515,
+            310
+          ],
+          [
+            450,
+            310
+          ],
+          [
+            450,
+            400
+          ]
+        ],
+        "ports": [
+          0.5,
+          1,
+          0.947,
+          0
+        ],
+        "label_position": [
+          1310,
+          295
+        ],
+        "interpretation": "Logical relationship; not a separate service or runtime trace."
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 85,
+        "authority": "direct-source"
+      }
+    },
+    {
+      "id": "auth-pdp",
+      "source": "auth",
+      "target": "pdp",
+      "label": "authorize / 授权",
+      "kind": "sync",
+      "properties": {
+        "points": [
+          [
+            470,
+            455
+          ],
+          [
+            620,
+            455
+          ]
+        ],
+        "ports": [
+          1,
+          0.5,
+          0,
+          0.5
+        ],
+        "label_position": [
+          545,
+          440
+        ],
+        "interpretation": "Logical relationship; not a separate service or runtime trace."
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 85,
+        "authority": "direct-source"
+      }
+    },
+    {
+      "id": "pdp-modules",
+      "source": "pdp",
+      "target": "modules",
+      "label": "permitted / 允许",
+      "kind": "sync",
+      "properties": {
+        "points": [
+          [
+            1070,
+            455
+          ],
+          [
+            1250,
+            455
+          ]
+        ],
+        "ports": [
+          1,
+          0.5,
+          0,
+          0.5
+        ],
+        "label_position": [
+          1160,
+          440
+        ],
+        "interpretation": "Logical relationship; not a separate service or runtime trace."
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 85,
+        "authority": "direct-source"
+      }
+    },
+    {
+      "id": "modules-jobs",
+      "source": "modules",
+      "target": "jobs",
+      "label": "registered work / 注册任务",
+      "kind": "sync",
+      "properties": {
+        "points": [
+          [
+            1625,
+            510
+          ],
+          [
+            1625,
+            650
+          ]
+        ],
+        "ports": [
+          0.75,
+          1,
+          0.75,
+          0
+        ],
+        "label_position": [
+          1430,
+          615
+        ],
+        "interpretation": "Logical relationship; not a separate service or runtime trace."
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 85,
+        "authority": "direct-source"
+      }
+    },
+    {
+      "id": "modules-adapters",
+      "source": "modules",
+      "target": "adapters",
+      "label": "internal call / 进程内调用",
+      "kind": "sync",
+      "properties": {
+        "points": [
+          [
+            1375,
+            510
+          ],
+          [
+            1375,
+            570
+          ],
+          [
+            280,
+            570
+          ],
+          [
+            280,
+            650
+          ]
+        ],
+        "ports": [
+          0.25,
+          1,
+          0.5,
+          0
+        ],
+        "label_position": [
+          590,
+          555
+        ],
+        "interpretation": "Logical relationship; not a separate service or runtime trace."
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 85,
+        "authority": "direct-source"
+      }
+    },
+    {
+      "id": "modules-pg",
+      "source": "modules",
+      "target": "pg",
+      "label": "SQL + tenant context",
+      "kind": "sync",
+      "properties": {
+        "points": [
+          [
+            1750,
+            455
+          ],
+          [
+            1780,
+            455
+          ],
+          [
+            1780,
+            950
+          ],
+          [
+            1650,
+            950
+          ],
+          [
+            1650,
+            1010
+          ]
+        ],
+        "ports": [
+          1,
+          0.5,
+          0.8,
+          0
+        ],
+        "label_position": [
+          1680,
+          930
+        ],
+        "interpretation": "Logical relationship; not a separate service or runtime trace."
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 85,
+        "authority": "direct-source"
+      }
+    },
+    {
+      "id": "jobs-pg",
+      "source": "jobs",
+      "target": "pg",
+      "label": "jobs + audit / 任务与审计",
+      "kind": "sync",
+      "properties": {
+        "points": [
+          [
+            1430,
+            760
+          ],
+          [
+            1430,
+            1010
+          ]
+        ],
+        "ports": [
+          0.36,
+          1,
+          0.36,
+          0
+        ],
+        "label_position": [
+          1280,
+          890
+        ],
+        "interpretation": "Logical relationship; not a separate service or runtime trace."
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 85,
+        "authority": "direct-source"
+      }
+    },
+    {
+      "id": "adapters-blob",
+      "source": "adapters",
+      "target": "blob",
+      "label": "local / 本地",
+      "kind": "sync",
+      "properties": {
+        "points": [
+          [
+            210,
+            760
+          ],
+          [
+            210,
+            1010
+          ]
+        ],
+        "ports": [
+          0.316,
+          1,
+          0.316,
+          0
+        ],
+        "label_position": [
+          140,
+          900
+        ],
+        "interpretation": "Logical relationship; not a separate service or runtime trace."
+      },
+      "provenance": {
+        "path": "apps/server/src/storage/adapters.ts",
+        "line": 78,
+        "authority": "direct-source"
+      }
+    },
+    {
+      "id": "adapters-object",
+      "source": "adapters",
+      "target": "object",
+      "label": "configured / 配置后启用",
+      "kind": "sync",
+      "properties": {
+        "points": [
+          [
+            375,
+            760
+          ],
+          [
+            375,
+            930
+          ],
+          [
+            845,
+            930
+          ],
+          [
+            845,
+            1010
+          ]
+        ],
+        "ports": [
+          0.75,
+          1,
+          0.5,
+          0
+        ],
+        "label_position": [
+          810,
+          915
+        ],
+        "interpretation": "Logical relationship; not a separate service or runtime trace."
+      },
+      "provenance": {
+        "path": "apps/server/src/storage/adapters.ts",
+        "line": 78,
+        "authority": "direct-source"
+      }
+    },
+    {
+      "id": "modules-ai",
+      "source": "modules",
+      "target": "ai",
+      "label": "optional / 可选",
+      "kind": "optional",
+      "properties": {
+        "points": [
+          [
+            1250,
+            480
+          ],
+          [
+            1160,
+            480
+          ],
+          [
+            1160,
+            705
+          ],
+          [
+            1070,
+            705
+          ]
+        ],
+        "ports": [
+          0,
+          0.727,
+          1,
+          0.5
+        ],
+        "label_position": [
+          1040,
+          600
+        ],
+        "interpretation": "Logical relationship; not a separate service or runtime trace."
+      },
+      "provenance": {
+        "path": "apps/server/src/app.ts",
+        "line": 85,
+        "authority": "direct-source"
+      }
+    }
+  ],
+  "views": []
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "data-governance-public-status/v1",
+  "source_checkpoint": "v2.16-partial",
+  "source_archive_sha256": "8794635dec4b70332e2063fa6835f59ea82a13897c34247a97e4e6a426dc2ea0",
+  "source_files": 617,
+  "pinned_source_commit": "c9da4f92ac66938779020f9d6cbf127369612c0f",
+  "status": "partial_acceptance_narrow_same_module_fix_verified",
+  "integrity": {
+    "crc_verified": true,
+    "all_manifest_worktree_and_extracted_nondist_hashes_verified": true,
+    "exactly_two_formal_docs": true
+  },
+  "independent_rebuild": {
+    "passed": true,
+    "stages": [
+      {
+        "label": "offline_frozen_install",
+        "exit_code": 0,
+        "timed_out": false
+      },
+      {
+        "label": "build",
+        "exit_code": 0,
+        "timed_out": false
+      },
+      {
+        "label": "typecheck",
+        "exit_code": 0,
+        "timed_out": false
+      }
+    ],
+    "dependency_reuse": "Verified reused independent dependency tree; not a new empty dependency install."
+  },
+  "finite_packaged_tests": {
+    "passed": true,
+    "all_product_stages_passed": false,
+    "stages": [
+      {
+        "label": "same-module-lifetime-and-existing-path-unit",
+        "exit_code": 0,
+        "counts": {
+          "tests": 16,
+          "pass": 16,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      {
+        "label": "owned-native-backend-loss",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    ],
+    "compiled_modules": [
+      {
+        "module": "batch-artifacts",
+        "sha256": "745f1b8d578fd59f332d32c90f0d1eb12fef45d795a50709b9f1cce6c67021c9",
+        "bytes": 1935
+      },
+      {
+        "module": "db",
+        "sha256": "82f4e2b284b49be2e022deeeeac623c0b55105a7312e0ca45c011ce6ee70ba8e",
+        "bytes": 4247
+      }
+    ]
+  },
+  "targeted31": {
+    "passed": false,
+    "exit_code": 1,
+    "counts": {
+      "tests": 31,
+      "pass": 21,
+      "fail": 9,
+      "cancelled": 1,
+      "skipped": 0
+    }
+  },
+  "native_fault_boundary": "Pause before invoking rename; same JS isolate/module guard. Not pending OS syscall, archive sibling drain or cross-process proof.",
+  "residuals": [
+    "ArchiverfailfastPromise.allsiblingwriterdrainunmodifiedandunproven",
+    "No crossprocess/workers/duplicateloaders/host/restart/crash/fencing guarantee",
+    "CanonicalrealpathandWindowscasebranchimplemented; junction/casealias matrixnotexecuted",
+    "FSandPGnotatomic/secureerase/fullreplicainventorynotproven",
+    "31targeted/full60AT119FRNFR/Linux/realmodelQ/cloudvendors/CF/remotehosts/store/productionSLA remain"
+  ],
+  "whole_objective_complete": false,
+  "all35complete": false,
+  "all60ATsigned": false,
+  "publication_media": "Separate seeded synthetic documentation demonstration, not extra product acceptance."
+}

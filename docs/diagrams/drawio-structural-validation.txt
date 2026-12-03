@@ -1,0 +1,23 @@
+{
+  "exitCode": 0,
+  "timedOut": false,
+  "timeoutMs": 120000,
+  "stdout": {
+    "text": "warning: [W-EDGE-CROSS] edges 'modules-adapters' and 'modules-ai' cross (fix: add waypoints to one edge or reroute it so the paths do not cross)\r\n0 error(s), 1 warning(s)\r\nscore: 10 (0 through-vertex, 1 crossings, 0 overlaps)\r\n",
+    "truncated": false
+  },
+  "stderr": {
+    "text": "",
+    "truncated": false
+  },
+  "sandbox": {
+    "mode": "danger-full-access",
+    "denied": false
+  },
+  "status": "completed",
+  "kind": "foreground",
+  "signal": null,
+  "aborted": false,
+  "resolvedFrom": "D:\\dev\\copypaste\\企业文件权限知识管理体系MCP",
+  "cwdSource": "workingDirectory"
+}

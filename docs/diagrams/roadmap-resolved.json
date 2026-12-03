@@ -1,0 +1,151 @@
+{
+  "timezone": "Asia/Taipei",
+  "estimate": true,
+  "tasks": {
+    "kickoff": {
+      "label": "Kickoff 估算起点",
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "duration": 0,
+      "dependencies": [],
+      "tags": [
+        "milestone"
+      ],
+      "section": "Publication / 发布准备"
+    },
+    "scope": {
+      "label": "Scope and evidence 范围与证据",
+      "start": "2026-12-03",
+      "end": "2026-12-04",
+      "duration": 1,
+      "dependencies": [
+        "kickoff"
+      ],
+      "tags": [
+        "crit"
+      ],
+      "section": "Publication / 发布准备"
+    },
+    "docs": {
+      "label": "Docs and editable diagrams 文档与可编辑图",
+      "start": "2026-12-04",
+      "end": "2026-12-05",
+      "duration": 1,
+      "dependencies": [
+        "scope"
+      ],
+      "tags": [
+        "crit"
+      ],
+      "section": "Publication / 发布准备"
+    },
+    "media": {
+      "label": "Media and captions 媒体与说明",
+      "start": "2026-12-04",
+      "end": "2026-12-05",
+      "duration": 1,
+      "dependencies": [
+        "scope"
+      ],
+      "tags": [],
+      "section": "Publication / 发布准备"
+    },
+    "verify": {
+      "label": "Offline verification 离线核验",
+      "start": "2026-12-05",
+      "end": "2026-12-06",
+      "duration": 1,
+      "dependencies": [
+        "docs",
+        "media"
+      ],
+      "tags": [
+        "crit"
+      ],
+      "section": "Publication / 发布准备"
+    },
+    "earliest": {
+      "label": "Earliest review-ready 最早可供评审",
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "duration": 0,
+      "dependencies": [
+        "verify"
+      ],
+      "tags": [
+        "milestone"
+      ],
+      "section": "Publication / 发布准备"
+    },
+    "buffer": {
+      "label": "Review and repair allowance 评审修订预留",
+      "start": "2026-12-06",
+      "end": "2026-12-07",
+      "duration": 1,
+      "dependencies": [
+        "earliest"
+      ],
+      "tags": [],
+      "section": "Publication / 发布准备"
+    },
+    "authcheck": {
+      "label": "Publication authorization checkpoint 发布授权检查点",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "duration": 0,
+      "dependencies": [
+        "buffer"
+      ],
+      "tags": [
+        "milestone"
+      ],
+      "section": "Publication / 发布准备"
+    },
+    "push": {
+      "label": "Push window if authorized 授权后的推送窗口",
+      "start": "2026-12-07",
+      "end": "2026-12-08",
+      "duration": 1,
+      "dependencies": [
+        "authcheck"
+      ],
+      "tags": [],
+      "section": "Publication / 发布准备"
+    },
+    "windowend": {
+      "label": "Estimated window ends 估算窗口结束",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "duration": 0,
+      "dependencies": [
+        "push"
+      ],
+      "tags": [
+        "milestone"
+      ],
+      "section": "Publication / 发布准备"
+    },
+    "gates": {
+      "label": "Record open gates 登记未完成门槛",
+      "start": "2026-12-03",
+      "end": "2026-12-04",
+      "duration": 1,
+      "dependencies": [],
+      "tags": [],
+      "section": "Product gate planning / 产品门槛规划"
+    },
+    "gatereview": {
+      "label": "Authorization review only 仅授权评审",
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "duration": 0,
+      "dependencies": [
+        "gates"
+      ],
+      "tags": [
+        "milestone"
+      ],
+      "section": "Product gate planning / 产品门槛规划"
+    }
+  }
+}

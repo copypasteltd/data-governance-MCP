@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="1390" viewBox="0 0 1860 1390" role="img" aria-labelledby="title desc">
+<title id="title">企业权限知识平台 / Enterprise knowledge platform</title>
+<desc id="desc">Source-backed single-process architecture. Local XML rendition, not a native Draw.io export. Shared PDP; tenant RLS; local and configured object storage; optional AI default off.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#455a64"/></marker></defs>
+<rect width="1860" height="1390" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif">
+<rect x="60.0" y="340.0" width="1740.0" height="520.0" fill="#f7fbff" stroke="#1565c0" stroke-width="2"/>
+<path d="M60.0 390.0 H1800.0" stroke="#1565c0" fill="none"/>
+<text x="80.0" y="373.0" font-size="20" text-anchor="start" fill="#172b4d"><tspan x="80.0" dy="0">Node 24 · one Fastify application / 单一 Fastify 应用进程</tspan></text>
+<path data-edge="web-auth" d="M295 240 L295 400" fill="none" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-edge="ext-auth" d="M905 240 L905 290 L400 290 L400 400" fill="none" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-edge="mcp-auth" d="M1515 240 L1515 310 L450 310 L450 400" fill="none" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-edge="auth-pdp" d="M470 455 L620 455" fill="none" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-edge="pdp-modules" d="M1070 455 L1250 455" fill="none" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-edge="modules-jobs" d="M1625 510 L1625 650" fill="none" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-edge="modules-adapters" d="M1375 510 L1375 570 L280 570 L280 650" fill="none" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-edge="modules-pg" d="M1750 455 L1780 455 L1780 950 L1650 950 L1650 1010" fill="none" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-edge="jobs-pg" d="M1430 760 L1430 1010" fill="none" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-edge="adapters-blob" d="M210 760 L210 1010" fill="none" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-edge="adapters-object" d="M375 760 L375 930 L845 930 L845 1010" fill="none" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+<path data-edge="modules-ai" d="M1250 480 L1160 480 L1160 705 L1070 705" fill="none" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect data-node="web" x="80.0" y="130.0" width="430.0" height="110.0" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<text x="295.0" y="178.88" font-size="18" text-anchor="middle" fill="#172b4d"><tspan x="295.0" dy="0">React APP / admin</tspan><tspan x="295.0" dy="23.76">React 应用与管理端</tspan></text>
+<rect data-node="extension" x="690.0" y="130.0" width="430.0" height="110.0" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<text x="905.0" y="178.88" font-size="18" text-anchor="middle" fill="#172b4d"><tspan x="905.0" dy="0">Chrome MV3 extension</tspan><tspan x="905.0" dy="23.76">Chrome MV3 扩展</tspan></text>
+<rect data-node="mcp-client" x="1300.0" y="130.0" width="430.0" height="110.0" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+<text x="1515.0" y="178.88" font-size="18" text-anchor="middle" fill="#172b4d"><tspan x="1515.0" dy="0">Standard MCP clients</tspan><tspan x="1515.0" dy="23.76">标准 MCP 客户端</tspan></text>
+<rect data-node="auth" x="90.0" y="400.0" width="380.0" height="110.0" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="280.0" y="448.88" font-size="18" text-anchor="middle" fill="#172b4d"><tspan x="280.0" dy="0">Authentication + API / MCP entry</tspan><tspan x="280.0" dy="23.76">认证与 API / MCP 入口</tspan></text>
+<rect data-node="pdp" x="620.0" y="400.0" width="450.0" height="110.0" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<text x="845.0" y="437.0" font-size="18" text-anchor="middle" fill="#172b4d"><tspan x="845.0" dy="0">Shared PDP / 共享权限判定</tspan><tspan x="845.0" dy="23.76">Current gates before reads</tspan><tspan x="845.0" dy="23.76">读取前校验当前授权</tspan></text>
+<rect data-node="modules" x="1250.0" y="400.0" width="500.0" height="110.0" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="1500.0" y="448.88" font-size="18" text-anchor="middle" fill="#172b4d"><tspan x="1500.0" dy="0">Content · storage · governance</tspan><tspan x="1500.0" dy="23.76">内容 · 存储 · 治理模块</tspan></text>
+<rect data-node="jobs" x="1250.0" y="650.0" width="500.0" height="110.0" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="1500.0" y="687.0" font-size="18" text-anchor="middle" fill="#172b4d"><tspan x="1500.0" dy="0">In-process jobs / 进程内任务</tspan><tspan x="1500.0" dy="23.76">Lifecycle · archive · reconciliation</tspan><tspan x="1500.0" dy="23.76">生命周期 · 归档 · 对账</tspan></text>
+<rect data-node="ai" x="620.0" y="650.0" width="450.0" height="110.0" fill="#eceff1" stroke="#455a64" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="845.0" y="687.0" font-size="18" text-anchor="middle" fill="#172b4d"><tspan x="845.0" dy="0">Optional AI / 可选 AI</tspan><tspan x="845.0" dy="23.76">Default OFF · explicit configuration</tspan><tspan x="845.0" dy="23.76">默认关闭 · 须显式配置</tspan></text>
+<rect data-node="adapters" x="90.0" y="650.0" width="380.0" height="110.0" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="280.0" y="687.0" font-size="18" text-anchor="middle" fill="#172b4d"><tspan x="280.0" dy="0">Storage adapters / 存储适配器</tspan><tspan x="280.0" dy="23.76">S3 / OSS / R2 capability gates</tspan><tspan x="280.0" dy="23.76">按提供方能力限制操作</tspan></text>
+<rect data-node="pg" x="1250.0" y="1010.0" width="500.0" height="120.0" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="1500.0" y="1052.0" font-size="18" text-anchor="middle" fill="#172b4d"><tspan x="1500.0" dy="0">Native PostgreSQL 17</tspan><tspan x="1500.0" dy="23.76">Tenant FORCE RLS</tspan><tspan x="1500.0" dy="23.76">租户行级隔离</tspan></text>
+<rect data-node="blob" x="90.0" y="1010.0" width="380.0" height="120.0" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="280.0" y="1052.0" font-size="18" text-anchor="middle" fill="#172b4d"><tspan x="280.0" dy="0">Local blob files</tspan><tspan x="280.0" dy="23.76">本地二进制文件</tspan><tspan x="280.0" dy="23.76">DATA_DIR + DB locators</tspan></text>
+<rect data-node="object" x="620.0" y="1010.0" width="450.0" height="120.0" fill="#eceff1" stroke="#455a64" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="845.0" y="1052.0" font-size="18" text-anchor="middle" fill="#172b4d"><tspan x="845.0" dy="0">Configured object storage</tspan><tspan x="845.0" dy="23.76">已配置的对象存储</tspan><tspan x="845.0" dy="23.76">S3 / Alibaba OSS / Cloudflare R2</tspan></text>
+<text x="68.0" y="50.480000000000004" font-size="28" text-anchor="start" fill="#172b4d"><tspan x="68.0" dy="0">Enterprise knowledge platform / 企业文件权限知识管理体系</tspan><tspan x="68.0" dy="36.96">Source-backed logical architecture / 源码支持的逻辑架构</tspan></text>
+<text x="78.0" y="1210.5" font-size="17" text-anchor="start" fill="#172b4d"><tspan x="78.0" dy="0">Legend / 图例: Blue 蓝 = internal modules / 内部模块  |  Orange 橙 = entry / 入口  |  Purple 紫 = policy / 权限</tspan><tspan x="78.0" dy="22.44">Green 绿 = persistence / 持久化  |  Grey 灰 = clients and configured options / 客户端与配置选项</tspan><tspan x="78.0" dy="22.44">Arrows = logical calls / 箭头为逻辑调用; dashed = optional / 虚线为可选; enclosed modules share one process / 框内模块同属一个进程</tspan></text>
+<text x="78.0" y="1316.72" font-size="17" text-anchor="start" fill="#172b4d"><tspan x="78.0" dy="0">PostgreSQL 17 is the specified native deployment target; no runtime version probe. / PostgreSQL 17 为指定原生部署目标，未查询运行版本。</tspan><tspan x="78.0" dy="22.44">AI defaults OFF; storage capabilities vary by provider. This diagram is not acceptance evidence. / AI 默认关闭；各存储能力有差异；架构图不代表验收通过。</tspan></text>
+<rect x="144.0" y="298" width="132" height="23" fill="white"/>
+<text x="210" y="315.0" font-size="15" text-anchor="middle" fill="#172b4d"><tspan x="210" dy="0">APP / admin API</tspan></text>
+<rect x="558.0" y="258" width="84" height="23" fill="white"/>
+<text x="600" y="275.0" font-size="15" text-anchor="middle" fill="#172b4d"><tspan x="600" dy="0">HTTPS API</tspan></text>
+<rect x="1288.0" y="278" width="44" height="23" fill="white"/>
+<text x="1310" y="295.0" font-size="15" text-anchor="middle" fill="#172b4d"><tspan x="1310" dy="0">/mcp</tspan></text>
+<rect x="475.0" y="423" width="140" height="23" fill="white"/>
+<text x="545" y="440.0" font-size="15" text-anchor="middle" fill="#172b4d"><tspan x="545" dy="0">authorize / 授权</tspan></text>
+<rect x="1090.0" y="423" width="140" height="23" fill="white"/>
+<text x="1160" y="440.0" font-size="15" text-anchor="middle" fill="#172b4d"><tspan x="1160" dy="0">permitted / 允许</tspan></text>
+<rect x="1320.0" y="598" width="220" height="23" fill="white"/>
+<text x="1430" y="615.0" font-size="15" text-anchor="middle" fill="#172b4d"><tspan x="1430" dy="0">registered work / 注册任务</tspan></text>
+<rect x="480.0" y="538" width="220" height="23" fill="white"/>
+<text x="590" y="555.0" font-size="15" text-anchor="middle" fill="#172b4d"><tspan x="590" dy="0">internal call / 进程内调用</tspan></text>
+<rect x="1594.0" y="913" width="172" height="23" fill="white"/>
+<text x="1680" y="930.0" font-size="15" text-anchor="middle" fill="#172b4d"><tspan x="1680" dy="0">SQL + tenant context</tspan></text>
+<rect x="1174.0" y="873" width="212" height="23" fill="white"/>
+<text x="1280" y="890.0" font-size="15" text-anchor="middle" fill="#172b4d"><tspan x="1280" dy="0">jobs + audit / 任务与审计</tspan></text>
+<rect x="86.0" y="883" width="108" height="23" fill="white"/>
+<text x="140" y="900.0" font-size="15" text-anchor="middle" fill="#172b4d"><tspan x="140" dy="0">local / 本地</tspan></text>
+<rect x="712.0" y="898" width="196" height="23" fill="white"/>
+<text x="810" y="915.0" font-size="15" text-anchor="middle" fill="#172b4d"><tspan x="810" dy="0">configured / 配置后启用</tspan></text>
+<rect x="974.0" y="583" width="132" height="23" fill="white"/>
+<text x="1040" y="600.0" font-size="15" text-anchor="middle" fill="#172b4d"><tspan x="1040" dy="0">optional / 可选</tspan></text>
+</g></svg>

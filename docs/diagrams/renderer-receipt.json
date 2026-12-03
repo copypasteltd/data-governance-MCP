@@ -1,0 +1,74 @@
+{
+  "created_at": "2026-12-03T00:47:05.886827+00:00",
+  "doctor": {
+    "executed_once": true,
+    "probe": false,
+    "drawio": {
+      "status": "missing",
+      "absolute_path": null
+    },
+    "graphviz": {
+      "status": "missing",
+      "absolute_path": null
+    }
+  },
+  "svg": {
+    "renderer": "author-and-check.py limited offline XML renderer",
+    "input": "architecture.drawio",
+    "native_drawio_export": false,
+    "supported": [
+      "rectangles",
+      "UTF-8 multiline text",
+      "explicit orthogonal paths",
+      "arrowheads",
+      "dashed optional paths"
+    ],
+    "checks": {
+      "xml_well_formed": true,
+      "semantic_nodes": 13,
+      "semantic_edges": 12,
+      "edge_through_unrelated_node": [],
+      "browser_or_gui_used": false
+    },
+    "limitation": "No mxGraph runtime, DOM verification or visual screenshot inspection. Built-in cylinder shapes are intentionally not used."
+  },
+  "mermaid": {
+    "official_parser_available": false,
+    "rendered": false,
+    "bounded_syntax_dependency_validation": "passed",
+    "task_count": 12,
+    "earliest_review_ready": "2026-12-06",
+    "estimated_window_end": "2026-12-08",
+    "pending": "Root can render using an already-installed Mermaid tool."
+  },
+  "calendar": {
+    "events": 12,
+    "status": "tentative",
+    "network_or_scheduler_called": false,
+    "scope": "Local estimate file; user may choose whether to import."
+  },
+  "scope": "Documentation artifact checks only; no product acceptance or security certification.",
+  "sha256": {
+    "architecture.ir.json": "7c5a483edd8f3655cef7662b6b35acccaeae1cb8375892797d8b876c5d95de4e",
+    "architecture.drawio": "4d2405a52cd2cb9a56b6a2cccb94393c187f388f393873653b371db076f4137e",
+    "architecture.svg": "abc8438a4a03642fa57b9d9a496188ef43b48c6f4370cfa7e5e4cefd9d30ea3a",
+    "roadmap.mmd": "5f2c32c4789e0caca282ec43c150e088555ac7c2fef0cb158ae086aeb4d872fe",
+    "roadmap-resolved.json": "75da892e191364e3dbd29b59169747bbb30d356060f2928b0d0bd073ad16c9b0",
+    "publication-estimate.ics": "42b3b18287d89de548e3729bf65d160556794c7108b19d5585a289563b4fb8de"
+  },
+  "drawio_validation": {
+    "structural": {
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "warning": "modules-adapters and modules-ai cross once; no through-node edges or node overlaps",
+      "score": 10
+    },
+    "semantic": {
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 3,
+      "report": "drawio-semantic-validation.json"
+    }
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "schema": "data-governance-demo-response-metadata/v1",
+  "scope": "Only method/path with UUIDs replaced/status/duration from synthetic media session. No bodies,headers,cookies,tokens,querystrings orcredentials. Timings are demo observations, not a performance claim.",
+  "responses": [
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "latency_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 296
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 43
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "latency_ms": 29
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks",
+      "status": 200,
+      "latency_ms": 32
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "latency_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "latency_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 1699
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 103
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "latency_ms": 21
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks",
+      "status": 200,
+      "latency_ms": 22
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 13
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 7
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "latency_ms": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks",
+      "status": 200,
+      "latency_ms": 12
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 208
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 149
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/files",
+      "status": 200,
+      "latency_ms": 533
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 11
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 7
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/spaces",
+      "status": 200,
+      "latency_ms": 8
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/search",
+      "status": 200,
+      "latency_ms": 565
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 12
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/targets",
+      "status": 200,
+      "latency_ms": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "latency_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 23
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 48
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "latency_ms": 10
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks",
+      "status": 200,
+      "latency_ms": 181
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 81
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 66
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "latency_ms": 49
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks",
+      "status": 200,
+      "latency_ms": 55
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/files",
+      "status": 200,
+      "latency_ms": 2037
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 7
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/spaces",
+      "status": 200,
+      "latency_ms": 9
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/search",
+      "status": 200,
+      "latency_ms": 576
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 8
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/targets",
+      "status": 200,
+      "latency_ms": 11
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 401,
+      "latency_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "latency_ms": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks",
+      "status": 200,
+      "latency_ms": 10
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 8
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/spaces",
+      "status": 200,
+      "latency_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 8
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/members",
+      "status": 200,
+      "latency_ms": 7
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/emergency-denials",
+      "status": 200,
+      "latency_ms": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "status": 200,
+      "latency_ms": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/capabilities",
+      "status": 200,
+      "latency_ms": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/enhancements/status",
+      "status": 200,
+      "latency_ms": 16
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/enterprise-identity/status",
+      "status": 200,
+      "latency_ms": 20
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/enterprise-identity/status",
+      "status": 200,
+      "latency_ms": 16
+    },
+    {
+      "method": "GET",
+      "path": "/platform-api/v1/me",
+      "status": 401,
+      "latency_ms": 1
+    },
+    {
+      "method": "GET",
+      "path": "/platform-api/v1/me",
+      "status": 200,
+      "latency_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/platform-api/v1/tenants",
+      "status": 200,
+      "latency_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/platform-api/v1/me",
+      "status": 200,
+      "latency_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/platform-api/v1/tenants",
+      "status": 200,
+      "latency_ms": 2
+    },
+    {
+      "method": "GET",
+      "path": "/platform-api/v1/me",
+      "status": 200,
+      "latency_ms": 3
+    },
+    {
+      "method": "GET",
+      "path": "/platform-api/v1/demo-requests",
+      "status": 200,
+      "latency_ms": 27
+    }
+  ]
+}
