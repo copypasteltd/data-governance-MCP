@@ -16,7 +16,7 @@ Source-backed, editable architecture and an explicitly estimated publication roa
 | [Semantic validation / 语义校验](drawio-semantic-validation.json) | Offline architecture rule report / 离线架构规则报告 |
 | [Authoring and bounded checks / 生成及有界检查](author-and-check.py) | Reproduce local XML rendition, date checks and inert .ics / 复现本地 XML 绘制、日期检查与静态日历 |
 
-All dates are estimates anchored at 2026-12-03 in Asia/Taipei. Earliest review-ready: 2026-12-06; longer window: 2026-12-08. No GA date is assigned. Pending item 31 regression, archiver sibling drain, full AT, Linux and external-provider authorization remain open. / 所有日期均以 Asia/Taipei 的 2026-12-03 为锚点估算；最早可供评审 12-06，较长窗口至 12-08；不承诺 GA。第 31 项回归、归档同级任务排空、全量 AT、Linux 及外部提供方授权仍待完成。
+All dates are estimates anchored at 2026-12-03 in Asia/Taipei. Earliest review-ready: 2026-12-06; longer window: 2026-12-08. No GA date is assigned. The targeted31 regression suite remains unpassed, archiver sibling drain, full AT, Linux and external-provider authorization remain open. / 所有日期均以 Asia/Taipei 的 2026-12-03 为锚点估算；最早可供评审 12-06，较长窗口至 12-08；不承诺 GA。31项定向回归、归档同级任务排空、全量 AT、Linux 及外部提供方授权仍待完成。
 
 Initial authoring receipt: no browser, GUI, virtualization, DB or scheduler was used by the subtask. Later root browser rendering is recorded below. / 初始子任务回执未运行浏览器、GUI、虚拟化、DB或定时任务；随后主代理浏览器检查见下节。
 

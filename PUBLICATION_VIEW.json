@@ -2,7 +2,7 @@
   "schema": "data-governance-perspective/v1",
   "branch": "server",
   "source_branch": "main",
-  "source_commit": "988c3f7366db855f3f687b158d700931c886b796",
+  "source_commit": "e466f5479fc86cce317907b3c57c6fc0aaa184d8",
   "full_source_tree": true,
   "entry": "guides/server/README.md",
   "same_deployment": true

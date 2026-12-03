@@ -14,7 +14,7 @@ Scope and source evidence (1 day) → docs and editable diagrams (1 day, paralle
 
 | Gate / 门槛 | Status and scheduling rule / 状态与排期规则 |
 | --- | --- |
-| Product item 31 regression / 产品第 31 项回归 | Pending; no full production pass claim. Start/end require an agreed regression scope and authorized environment. / 待完成，不宣称生产全量通过；须先确认回归范围及授权环境。 |
+| Product item 31 regression / 产品31项定向回归 | Pending; no full production pass claim. Start/end require an agreed regression scope and authorized environment. / 待完成，不宣称生产全量通过；须先确认回归范围及授权环境。 |
 | Archiver sibling drain / 归档器同级任务排空 | Pending targeted evidence; do not infer cross-host fencing from local behavior. / 待专项证据，不从本地行为推导跨主机围栏。 |
 | Full acceptance tests / 全量 AT | Pending separately authorized execution and retained results. / 待单独授权执行并保留结果。 |
 | Linux / Linux 原生验证 | Pending authorized native host; no virtualization is scheduled. / 待获授权的原生主机；未安排虚拟化。 |
@@ -26,8 +26,8 @@ Only open-gate inventory and an authorization review are dated in the chart. The
 
 ## Risks, buffers and flexibility / 风险、缓冲与弹性
 
-- Renderer availability: no installed Draw.io CLI or Graphviz was found by one read-only doctor call. Editable XML and a limited local SVG rendition are supplied; a native export and final visual review may require the integrating maintainer. / 渲染器：一次只读 doctor 未发现 Draw.io CLI 或 Graphviz；已提供可编辑 XML 与有限本地 SVG，原生导出及最终视觉检查可由整合维护者完成。
-- Mermaid availability: no official parser was found in the bounded local discovery. A conservative task grammar and dependency-date check passed; a real Mermaid render remains unverified. / 未在有界本地查找中发现官方解析器；保守任务语法及依赖日期检查已通过，真实 Mermaid 渲染仍未核验。
+- Renderer availability: the Draw.io CLI and Graphviz were unavailable. Editable XML passed structural/semantic checks; the limited local SVG rendition was subsequently rendered in Chromium and visually reviewed. It remains a local rendition, not a native Draw.io export. / Draw.io CLI与Graphviz不可用；可编辑XML通过结构/语义检查，有限SVG后续由Chromium渲染并完成视觉核对，仍不是Draw.io原生导出。
+- Mermaid verification: the initial bounded grammar/dependency check was followed by a successful Mermaid11 parse and browser render. See [final validation](<validation-summary.json>) and [preview](<roadmap-preview.png>). / 有界语法/依赖检查后，已通过Mermaid11实际解析与浏览器渲染，见[最终验证](<validation-summary.json>)和[预览](<roadmap-preview.png>)。
 - Media can run in parallel with docs after evidence scope is settled. Reducing polish can use the three-day review-ready path; keep source/claim verification on that path. / 证据范围确认后媒体可与文档并行；减少美化可采用三日评审路径，但仍保留源码和声明核验。
 - The one-day review buffer covers modest label, link or packaging repairs. Product regressions, Linux or external providers may exceed the publication window and receive a separate plan only after authorization. / 一日评审缓冲覆盖小型标签、链接或打包修订；产品回归、Linux 或外部提供方可能超出此窗口，获授权后另行排期。
 
