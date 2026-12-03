@@ -1,150 +1,100 @@
-# 知序 · 企业文件权限与知识管理 MCP
+> 此分支是完整源码的阅读视角，不是独立服务。 [main](https://github.com/copypasteltd/data-governance-MCP/tree/main) · [English](<README.en.md>)
 
-[English](<README.en.md>) · [文档导航](<guides/docs/README.md>) · [维护与发布](<MAINTAINING.md>) · [变更记录](<CHANGELOG.md>)
+# 治理与平台管理（ADMIN）
 
-把企业文件、知识条目与外部 AI 取用放在同一套可审核的权限边界内。员工通过工作台贡献、检索与引用资料；企业管理员维护成员、空间和策略并放行候选版本；MCP 客户端与 Chrome 扩展沿用当前身份和相同业务权限。
+[English](<README.en.md>) · [APP](<guides/app/README.md>) · [服务端](<guides/server/README.md>)
 
-**当前为 v2.16 部分验收源码快照。** 冻结基线为 c9da4f92ac66938779020f9d6cbf127369612c0f。发布 README、分支和演示媒体不会将它变成 GA 或全部验收通过。当前结果见[公开验证摘要](<docs/validation/README.md>)与[机器可读快照](<docs/validation/current-status.json>)。
+**先区分两层管理：** /admin/* 是平台运营视图；/app/* 内的企业治理只作用于当前企业。两者共享同一 React/Vite Web 产物、同一 Node 服务与 PostgreSQL，不是独立 ADMIN 微服务。
 
-## 从哪里开始
+> 核对日期：2026-12-03（Asia/Taipei）。v2.16 是交付检查点，包版本仍为 0.1.0。本次只写文档，没有重新运行产品测试。此前完整 build/typecheck 退出码 0；有限 16 单元 + 1 真实 PostgreSQL 故障测试通过；另一个 31 项目标验收为 **21 通过 / 9 失败 / 1 取消**，不可写成全通过。
 
-- 部署与集成：先读本页原生启动，再看[服务指南](<guides/server/README.md>)。
-- 企业员工：看[APP 指南](<guides/app/README.md>)；平台与企业管理者看[ADMIN 指南](<guides/admin/README.md>)。
-- Chrome 使用者：看[扩展指南](<guides/extension/README.md>)。
-- 范围与验收依据：看[需求文档](<docs/需求文档.md>)和[产品开发文档](<docs/产品开发文档.md>)。
+## 1. 实际入口与职责
 
-## 产品预览
+| 入口 | 身份/用途 | 不代表什么 |
+|---|---|---|
+| /admin/tenants | 独立平台管理员会话；开通、启停企业，分配初始管理员与配额 | 不获得客户正文、待审预览或企业放行权 |
+| /admin/demo-requests | 平台演示申请与跟进 | 保存回执不表示已经回复联系人 |
+| /app/members、/app/groups | tenant_admin 管成员、部门与项目组 | 组管理不自动授权所有资料 |
+| /app/spaces、/app/directories | 企业空间与目录治理 | 不能覆盖来源/文件显式拒绝 |
+| /app/reviews | tenant_admin / operator / publisher 的企业审核 | 角色之外仍须审核范围 |
+| /app/tags | tenant_admin / operator / space_manager 的标签与规则入口 | 菜单可见不等于任意资源 manage |
+| /app/storage、/app/storage-advanced | tenant_admin 的存储、对象桶与增强取回 | 不把对象桶密钥给成员、扩展或 AI |
+| /app/audit、/app/audit-integrity | tenant_admin / auditor 的审计与校验 | 审计角色不是正文读取权 |
+| /app/emergency、/app/retention、/app/declassification | 企业安全暂停、回收保留、脱敏独立发布 | 暂停不保证已复制内容可追回 |
+| /app/takeovers、/app/delegations、/app/handoffs | 接管、审核职责委派、资产交接 | 不能跳过当前 PDP |
 
-![APP 文件资料示意](<media/screenshots/app-library.png>)
+表中企业角色来自[导航声明](<apps/web/src/dashboard.tsx#L79-L150>)，不是所有后端动作的完整授权矩阵；最终以服务端 PDP 为准。平台页只显式区分 tenants 与 demo-requests，不应把任意 /admin/:section 解释为新增功能。来源：[平台页面](<apps/web/src/pages/admin.tsx#L20-L36>)、[实际路由](<apps/web/src/dashboard.tsx#L464-L513>)。
 
-![平台企业管理示意](<media/screenshots/admin-platform-tenants.png>)
+## 2. 角色、PDP 与 AI 门槛
 
-![实际 MV3 扩展未认证设置状态](<media/screenshots/extension-options.png>)
+1. 平台会话必须具有 platform_admin；未授权时 Web 明确拒绝进入 /admin。平台管理权不自动创建企业成员资格。
+2. tenant_admin、space_manager、operator、publisher、maintainer、employee、auditor 具有不同治理职责；空间 manage/review、普通 read/write 是不同动作。
+3. freshActor 刷新账户、企业、成员、会话/grant 与组；显式 deny 优先，策略须在有效期内，有明确 allow，再满足标签、目录继承与版本安全状态。
+4. 个人空间审核需要明确范围；review 元数据检查与 review_content 正文检查分开。平台运营人员不可冒充本企业审核人员。
+5. AI 需批准渠道 + 企业 ai_enabled=true + 空间 ai_allowed=true；拒绝、标签与来源约束不因管理员身份、OAuth scope 或暂时批准而消失。
 
-![APP 演示流程](<media/gifs/app-walkthrough.gif>)
+来源：[工作台会话门槛](<apps/web/src/dashboard.tsx#L289-L317>)、[授权实现](<apps/server/src/authz.ts#L12-L104>)、[版本/AI 门槛](<apps/server/src/authz.ts#L180-L211>)。
 
-APP／ADMIN 图片及流程动图使用合成演示数据，用于理解界面与路径，动图时间仅作示意，不是验收测试或真实客户运行证据。扩展图片展示实际 MV3 的**未认证状态**，不代表 OAuth、采集或线上连通已通过。实际媒体及采样录屏已随本次发布提供；功能声明仍以源码和公开验证摘要为准。
+## 3. 平台正常流程
 
-## 功能与边界
+### 开通企业
+1. 使用正常平台登录进入 /admin/tenants，核对“平台管理”上下文。生产环境不能使用开发 token 或默认密码。
+2. 填企业名称、稳定 slug、初始管理员邮箱与姓名；如需设置密码，表单要求至少 12 字符，并通过安全渠道交付。
+3. 提交到 /platform-api/v1/tenants；核对服务端回执后刷新列表。slug 只是稳定标识，不是访问授权。
+4. 让企业初始管理员通过正常登录进入其企业，再配置成员、空间与存储；平台页面没有客户文件列表或原件入口。
 
-| 能力 | 当前设计与源码范围 | 使用边界 |
-| --- | --- | --- |
-| 文件贡献与版本 | 分片上传、候选版本、提取、企业审核、正式版本 | 新版本单独审核，不覆盖已放行版本 |
-| 多维权限 | 企业／成员／组、空间／目录／文件、标签 ANY／ALL、deny 优先 | 自由标签不直接授权，服务端逐请求判定 |
-| 知识检索与引用 | 字段、标签、关键词与正文片段，准确版本与来源定位 | 未放行或失效来源不得披露 |
-| 来源交集与脱敏 | 多来源派生物继承各来源限制；独立脱敏审批 | 无法安全分离时停出，原件仍独立授权 |
-| 企业存储 | 本地磁盘，企业自带 OSS／R2／S3 桶适配 | 连接、版本稳定性与真实供应商需另验 |
-| 审计与恢复 | 披露前审计、请求关联、任务状态与有限重试 | 不承诺 FS+PG 原子性、全副本擦除或零中断 |
-| 外部 MCP | 官方 SDK、OAuth、六个受限工具 | 不开放放行、任意下载或云密钥工具 |
-| Chrome MV3 | 主动采集、侧栏、设置与 OAuth 客户端 | 非商店正式发布；业务链另行验收 |
-| 可选增强 | SSO／MFA／SCIM、OCR、语义检索、有据问答、归类等 | 默认关闭；受控端点、企业用途许可与当前权限均须满足 |
+### 调整状态与配额
+从当前企业行打开“状态 / 配额”，核对记录与当前 revision 后 PATCH /platform-api/v1/tenants/:id。停用会阻断企业入口与排队委托任务，不删除合法审计，也不会直接删除源桶。冲突后重新读取，不静默覆盖别人修改。依据：[企业创建与修订表单](<apps/web/src/pages/admin.tsx#L83-L160>)。
 
-平台管理员负责建企与平台运维，不因身份自动读取企业正文。企业管理员与操作员按本企业职责审核；空间管理、审核预览、正式阅读、原件下载、AI 取用和审计导出分别授权。本人待审预览仅在受限个人区整理，不向其他员工或外部 MCP 开放。
+### 演示申请
+进入 /admin/demo-requests，查看独立保存的公开联系信息与处理状态。服务端确认后才更新跟进状态；“保存”不等于已发邮件或已联系。依据：[演示申请页面](<apps/web/src/pages/admin.tsx#L167-L208>)。
 
-## 一个仓库，一套部署
+## 4. 企业治理正常流程
 
-~~~mermaid
-flowchart LR
-  U[浏览器 APP / ADMIN] --> N[一个 Fastify Node 应用]
-  E[Chrome MV3 扩展] --> N
-  M[OAuth MCP 客户端] --> N
-  P[用户提供的 CF / 反向代理] --> N
-  N --> D[(PostgreSQL 17)]
-  N --> F[磁盘 / 企业 OSS・R2・S3]
-  N --> W[有界短命解析子进程]
-~~~
+1. 在 /app/overview 确认企业；用 /app/members、/app/groups 建立成员与组，逐项最小授权。
+2. 设置空间、目录与安全标签；对个人空间、范围委派和临时取用单独核对。先观察策略影响再做高风险变更。
+3. 存储凭据仅在受控管理员 Web 输入，服务端保存；成员只选 space_id。对象发现/导入不等于自动放行。
+4. 在 /app/reviews 按职责审核；先核对来源、扫描/处理状态、标签和内容版本，再决定放行/退回/拒绝。
+5. 在 /app/audit 与恢复中心检查关联号、当前状态和证据。紧急暂停后的恢复要重新校验，不恢复已撤销 grant。
 
-APP 与 ADMIN 使用[同一 Dashboard 入口](<apps/web/src/dashboard.tsx>)和同一前端构建，不是两套独立服务。官网也在同一 Web 工程；[扩展](<apps/extension/package.json>)是独立 MV3 客户端。REST、OAuth/OIDC、MCP、任务与存储由[同一服务入口](<apps/server/src/app.ts>)注册。
+来源：[导航](<apps/web/src/dashboard.tsx#L79-L150>)、[策略与范围](<apps/server/src/authz.ts>)、[存储凭据边界说明](<apps/extension/src/options.tsx#L22>)。
 
-| 源码位置 | 职责 |
-| --- | --- |
-| [Web](<apps/web/package.json>) | 官网、APP、ADMIN 构建 |
-| [Server](<apps/server/package.json>) | API、身份、MCP、任务、存储 |
-| [Contracts](<packages/contracts/package.json>) | DTO、业务规则与共享权限边界 |
-| [扩展](<apps/extension/package.json>) | MV3 service worker、侧栏、options |
-| [环境模板](<.env.example>)／[CLI](<apps/server/src/cli.ts>) | 配置、迁移、首次平台账号、OAuth 客户端注册 |
+## 5. 配置与原生快速开始
 
-## 原生快速启动
-
-要求 **Node 24.x、pnpm 10.28.2、原生 PostgreSQL 17**，从仓库根目录运行。无需 Docker、WSL、VM、独立队列、搜索集群或常驻模型服务。先创建专用数据库与迁移 owner，再让 CLI 创建／授权受限运行角色；运行角色必须非表 owner、NOSUPERUSER、NOBYPASSRLS。
+使用 Node 24.x、pnpm 10.28.2 与原生 PostgreSQL，按[服务端手册](<guides/server/README.md>)配置私有环境、密钥和受限数据库角色。平台初始 bootstrap 是运维动作，不从 UI 注入任意平台角色，也不自动创建企业。
 
 ~~~bash
 pnpm install --frozen-lockfile
 pnpm build
 pnpm typecheck
+node --env-file=/absolute/private/ekg.env apps/server/dist/apps/server/src/main.js
 ~~~
 
-从[环境模板](<.env.example>)准备三个受限私有环境文件。以下路径为占位符，替换为本机绝对路径；不要把密码放进命令历史。Node 不自动加载 .env，已有进程环境变量优先于 --env-file。
+从配置 PUBLIC_BASE_URL 进入 /admin/tenants，使用 bootstrap 后的正常平台账号。Node 不自动读 .env；不另起 ADMIN 服务、不使用 Docker/WSL。配置参照[环境模板](<.env.example>)；命令参照[工作区脚本](<package.json#L6-L26>)。
 
-| 私有环境 | 只放入该阶段所需配置 |
-| --- | --- |
-| private-migration.env | ADMIN_DATABASE_URL、APP_DB_ROLE、首次 APP_DB_PASSWORD |
-| private-bootstrap.env | 初始化数据库连接、BOOTSTRAP_EMAIL、BOOTSTRAP_PASSWORD（至少 12 字符）、可选 BOOTSTRAP_NAME |
-| private-runtime.env | DATABASE_URL（受限账号）、PUBLIC_BASE_URL、DATA_DIR、密钥路径、精确代理配置 |
+## 6. 错误、恢复与审计
 
-~~~bash
-node --env-file=/absolute/private-migration.env --import tsx apps/server/src/cli.ts migrate
-node --env-file=/absolute/private-bootstrap.env --import tsx apps/server/src/cli.ts bootstrap
-node --env-file=/absolute/private-runtime.env scripts/preflight.mjs
-node --env-file=/absolute/private-runtime.env apps/server/dist/apps/server/src/main.js
-~~~
+- 非 platform_admin：回到正确登录上下文；企业管理员不能自升为平台管理员。
+- SESSION_EXPIRED / ACCESS_REVOKED：正常重新认证或联系负责管理员；先查原操作状态。
+- REVIEW_SCOPE_REQUIRED：获取明确审核范围/委派，不修改策略放大为全库可读。
+- RESOURCE_UNAVAILABLE：可能是拒绝、未放行、安全/存储/来源限制；404 不能证明不存在。
+- AI_EGRESS_DENIED：核对渠道、企业和空间三个门槛；不通过换 token/去标签规避。
+- revision 冲突或网络结果未知：保留 request/correlation ID，刷新原记录与回执，再做新决定，不改幂等键盲重投。
 
-bootstrap 创建**首次平台管理员**，已有平台管理员时拒绝重复初始化，不直接创建企业管理员。启动后登录 /login，进入 /admin/tenants 创建企业并按界面配置企业管理成员；企业成员再进入 /app，选择企业后开始贡献与审核。角色操作见[ADMIN 指南](<guides/admin/README.md>)。
+当前名称与逻辑见[授权实现](<apps/server/src/authz.ts>)；平台表单使用当前 revision，见[状态更新](<apps/web/src/pages/admin.tsx#L121-L160>)。
 
-生产配置至少确认以下内容，完整检查以[配置源码](<apps/server/src/config.ts>)与[环境模板](<.env.example>)为准。
+## 7. 测试与维护入口
 
-- PUBLIC_BASE_URL 是反代后的真实 HTTPS origin；默认 HOST=127.0.0.1、PORT=3000，非回环绑定需显式确认及防火墙。
-- DATA_DIR 为源码及静态目录之外的绝对路径；当前数据库保存本地绝对路径，恢复需保持相同 DATA_DIR。
-- SESSION_KEY_FILE 使用随机秘密；OIDC_KEY_FILE 为 ES256 私有 JWKS；STORAGE_MASTER_KEY_FILE 恰为 32 随机字节的 64 位十六进制文本。预先生成并限制服务账号读取；恢复使用匹配历史密钥。
-- TRUSTED_PROXY 只填直接代理的准确地址／网段，ALLOWED_ORIGINS 使用准确 origin。身份、API 和 MCP 响应不被缓存，保留 Authorization、Cookie、Origin 及 MCP 头。
-- 常驻服务不得持有迁移 owner、bootstrap 密码或备份 owner 凭据；--skip-db 仅配置检查，不等于部署就绪。
+可用根命令 pnpm typecheck、pnpm build、pnpm test；使用隔离数据库与合成身份，未经授权不可对生产企业演练停用/删除/接管。本次未执行这些命令。完整验收仍是文首的部分结果。
 
-本地开发可用 NODE_ENV=development 与 http://127.0.0.1:3000；生产必须使用自己的 HTTPS 入口并通过原生严格解析隔离预检。源码存在隔离配置不等于目标系统已验收。Linux 模板见[原生服务模板](<deploy/ekg.service>)。
+维护从[真实路由](<apps/web/src/dashboard.tsx>)、[平台 UI](<apps/web/src/pages/admin.tsx>)、[服务挂载](<apps/server/src/app.ts>)和[当前 PDP](<apps/server/src/authz.ts>)开始；角色显示文字不代替授权规则。
 
-## MCP 与扩展接入
+## 8. 实际页面与配套图
 
-MCP 入口为 origin/mcp；issuer 为 origin/oidc，资源发现为 /.well-known/oauth-protected-resource/mcp。客户端使用预注册准确回调、Authorization Code + PKCE S256，并在授权中选择企业。MCP token audience 是 origin/mcp，业务 API audience 是 origin/api，不可混用。注册命令从私有环境读取数据库连接、OAUTH_CLIENT_ID、OAUTH_REDIRECT_URI：
+以下素材由独立临时浏览器在隔离合成企业中执行真实页面后采样，采用2fps演示时序；不替代本页文首的产品验收。插件为实际未授权MV3界面。
 
-~~~bash
-node --env-file=/absolute/private-client.env --import tsx apps/server/src/cli.ts register-client
-~~~
+![实际界面](<media/screenshots/admin-platform-tenants.png>)
 
-协议 2025-11-25、JSON-RPC 2.0 通过 POST /mcp 返回 JSON 或 SSE；合法 OPTIONS 预检为 204，关闭 session 的 DELETE 为 204，未提供独立 GET 流时 GET 为 405。session ID 仅路由，不能代替身份。先 initialize／initialized，再 tools/list 与 tools/call；当前只声明 tools capability，**不声明 MCP resources/list 发现能力**。
+![操作演示](<media/gifs/admin-walkthrough.gif>)
 
-| 工具 | scope／用途 |
-| --- | --- |
-| get_my_access_context | knowledge:search；当前企业与本人权限概况 |
-| search_knowledge | knowledge:search；已放行知识检索 |
-| get_knowledge_entry | knowledge:read；有限知识 sections |
-| read_document_excerpt | files:read；准确版本、片段与引用 |
-| request_file_access | access:request；申请访问，不代批准 |
-| get_request_status | tasks:read；本人或职责内状态 |
-
-扩展构建后在 Chrome 开发者模式加载输出目录；生产端点由 EKG_EXTENSION_PROFILES 精确配置。根据实际安装取得 chrome.identity.getRedirectURL('oauth2') 后注册，不能复用别人的扩展 ID。token 仅在受信任 chrome.storage.session，浏览器重启需重新授权。详见[扩展指南](<guides/extension/README.md>)；[指引 skill](<skills/enterprise-guide/SKILL.md>)不绕过企业放行。
-
-## 资源、验证与已知限制
-
-常驻部分只有一个 Node 应用和 PostgreSQL；提取为有界短命子进程，云适配按需加载，基础模式不要求 GPU 或本地模型。CPU、RSS、磁盘与延迟取决于格式、并发、正文量及外部端点；历史测量不构成容量或 SLA。部署前按自身数据量验证磁盘、备份、隔离与任务限额。
-
-| 冻结快照的验证 | 结果与解释 |
-| --- | --- |
-| 独立重建 install／build／typecheck | exit 0；离线 frozen 安装复用核对过的隔离依赖，不是空依赖全新安装 |
-| 同模块生命周期及路径单测 | 16 pass，0 fail；有限单测，不累计完整 AT |
-| 真实 PG backend-loss 检查 | 1 pass；直接等待回调、同模块实例窗口 |
-| 最近 31 项定向回归 | **21 pass／9 fail／1 cancelled**；仍未通过 |
-
-未完项包括 extras 父测试超时及 G12 引用扫描 statement_timeout；同模块 guard 不覆盖其他进程／worker／重复模块、detached writer、OS 崩溃或 FS+PG 原子性。完整 60 AT、35 项总体目标、Linux 严格隔离实测、真实三云／CF／远机／供应商／商店、真实模型质量与生产 SLA 均未宣告完成。2026-12-03 的路线图与工期估计是规划，不是 GA 承诺。
-
-[开发文档第 14 节](<docs/产品开发文档.md#14-源码交付与实际验证>)保留历史叙述。14.xx 中部分路径属于未公开本地验证材料，在 GitHub 不可用；对外核验使用[公开快照](<docs/validation/README.md>)，不要以旧轮次通过替代本轮失败。
-
-## 分支、协作与支持
-
-唯一 origin：git@github.com:copypasteltd/data-governance-MCP.git。main／docs／app／admin／extension／server 均保留完整源码，分别是全貌、文档、员工端、管理端、扩展与服务端阅读视角，不是独立仓库或服务。入口见[文档导航](<guides/docs/README.md>)，未来更新按[维护清单](<MAINTAINING.md>)同步并更新[变更记录](<CHANGELOG.md>)。
-
-常规问题通过[GitHub Issues](<https://github.com/copypasteltd/data-governance-MCP/issues>)提供版本、步骤与脱敏 request_id；安全问题遵循[安全报告说明](<SECURITY.md>)。协作见[贡献说明](<CONTRIBUTING.md>)。公开可读本身不授予额外许可，使用与贡献需遵守权利人的授权。
-
-## 配套图与演示
-
-[Interactive Archify](<docs/diagrams/interactive-architecture.html>) · [Editable Draw.io](<docs/diagrams/architecture.drawio>) · [Estimated roadmap](<docs/diagrams/roadmap.mmd>) · [Media gallery](<media/README.md>)
-
-![Architecture](<docs/diagrams/architecture-preview.png>)
+[WebM](<media/videos/admin-walkthrough.webm>) · [Interactive architecture](<docs/diagrams/interactive-architecture.html>) · [Editable Draw.io](<docs/diagrams/architecture.drawio>) · [Media provenance](<media/README.md>)
