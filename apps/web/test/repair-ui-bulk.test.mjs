@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import ts from "typescript";
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
+const requireContracts = createRequire(new URL("../../../packages/contracts/package.json", import.meta.url));
+const zodUrl = pathToFileURL(requireContracts.resolve("zod")).href;
+const schemaSource = (await readFile(new URL("../../../packages/contracts/src/content.ts", import.meta.url), "utf8")).replace("from 'zod'", "from " + JSON.stringify(zodUrl));
+const schemaOutput = ts.transpileModule(schemaSource, { compilerOptions: { target: ts.ScriptTarget.ES2023, module: ts.ModuleKind.ESNext } }).outputText;
+const schemaUrl = "data:text/javascript;base64," + Buffer.from(schemaOutput).toString("base64");
+const source=await readFile(new URL("../src/pages/reviews.tsx",import.meta.url),"utf8");
+const start=source.indexOf("// REVIEW_SAFETY_START"),end=source.indexOf("// REVIEW_SAFETY_END");
+assert.ok(start>=0&&end>start,"actual deterministic review helpers must exist");
+const {outputText}=ts.transpileModule(source.slice(start,end).replace('from "@ekg/contracts"', "from " + JSON.stringify(schemaUrl)),{compilerOptions:{target:ts.ScriptTarget.ES2023,module:ts.ModuleKind.ESNext}});
+const {reviewContextFingerprint,runReviewBatch}=await import("data:text/javascript;base64,"+Buffer.from(outputText).toString("base64"));
+const counts={allow_user_count:1,allow_group_count:0,deny_user_count:0,deny_group_count:0};
+const context={snapshot_revision:1,content_hash:"a".repeat(64),target:{id:"22222222-2222-4222-8222-222222222222",name:"目标",kind:"company"},audience_summary:{...counts,review_user_count:1,review_group_count:0},policy_summary:{...counts,space_revision:1,authz_epoch:1,policy_digest:"b".repeat(64),actions:["read"],ai_allowed:false},effects:{security_tags:[],source_version_ids:[],source_relation_count:0,owner_confirmation_required:false}};
+test("release requires actual server context and binds content/audience/target",()=>{assert.equal(reviewContextFingerprint({}),null); assert.equal(reviewContextFingerprint({...context,content_hash:undefined}),null); const original=reviewContextFingerprint(context); assert.ok(original); for(const value of [{...context,content_hash:"b".repeat(64)},{...context,target:{...context.target,id:"another"}},{...context,audience_summary:{review_user_count:2}}]) assert.notEqual(reviewContextFingerprint(value),original);});
+test("retry reconciles unknown first, skips confirmed, and retains the original item key",async()=>{const calls=[];const items=[{id:"a",key:"stable-a",state:"success",fingerprint:"same"},{id:"b",key:"stable-b",state:"unknown",fingerprint:"same"},{id:"c",key:"stable-c",state:"failed",fingerprint:"same"}];const result=await runReviewBatch(items,{reconcile:async i=>{calls.push("get:"+i.key);return "success";},validate:async i=>{calls.push("validate:"+i.key);return "same";},execute:async i=>{calls.push("post:"+i.key);return {request_id:i.key};}});assert.deepEqual(calls,["get:stable-b","validate:stable-c","post:stable-c"]);assert.deepEqual(result.map(i=>i.state),["success","success","success"]);assert.equal(result[2].key,"stable-c");});
+test("unresolved unknown does not resend, and changed confirmation does not release",async()=>{let sent=0;const result=await runReviewBatch([{id:"u",key:"same-u",state:"unknown",fingerprint:"old"},{id:"d",key:"same-d",state:"failed",fingerprint:"old"}],{reconcile:async()=>"unknown",validate:async()=>"changed",execute:async()=>{sent++;return {};}});assert.equal(sent,0);assert.equal(result[0].state,"unknown");assert.equal(result[1].state,"failed");assert.equal(result[1].context_changed,true);});
+test("transport uncertainty stays unknown while definite denial stays failed",async()=>{const result=await runReviewBatch([{id:"u",key:"u",state:"ready",fingerprint:"same"},{id:"f",key:"f",state:"ready",fingerprint:"same"}],{reconcile:async()=>"unknown",validate:async()=>"same",execute:async i=>{if(i.id==="u")throw new TypeError("network interrupted");throw Object.assign(new Error("not allowed"),{status:403,code:"FORBIDDEN"});}});assert.deepEqual(result.map(i=>i.state),["unknown","failed"]);});
+test("incomplete or secret-bearing context cannot be confirmed or displayed as approved metadata",()=>{for(const value of [{...context,audience_summary:{review_user_count:1}},{...context,policy_summary:{...context.policy_summary,secret_locator:"s3://private/key"}},{...context,target:{...context.target,kind:"team"}},{...context,effects:{...context.effects,source_version_ids:["not-a-uuid"]}}])assert.equal(reviewContextFingerprint(value),null);});
+

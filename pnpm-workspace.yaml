@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+onlyBuiltDependencies:
+  - esbuild
+overrides:
+  "exceljs>uuid": "11.1.1"
+  glob: "15.0.0"
+  minimatch: "11.0.10"

@@ -1,0 +1,130 @@
+.body {
+  padding: 24px;
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.actionRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.subsection {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.subsection h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.compactRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  margin-top: 16px;
+}
+.compactRow > input {
+  flex: 1;
+  min-width: 0;
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.compare > section {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: #f7fafb;
+  border-radius: 8px;
+  min-width: 0;
+}
+.compare h3 {
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.compare pre {
+  font-size: 11px;
+  line-height: 1.8;
+  max-height: 260px;
+  overflow: auto;
+}
+.extra {
+  margin-top: 24px;
+}
+.tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.tabs button[aria-selected="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.twoColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.lookup {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fbfc;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 16px;
+  align-items: end;
+}
+.extra summary,
+.body summary {
+  font-size: 13px;
+  color: var(--teal);
+  cursor: pointer;
+  min-height: 30px;
+}
+.body code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  .lookup {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lookup > button {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 650px) {
+  .body {
+    padding: 18px;
+    gap: 20px;
+  }
+  .compare,
+  .twoColumns,
+  .lookup {
+    grid-template-columns: 1fr;
+  }
+  .compactRow {
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+  .compactRow > input {
+    flex-basis: 100%;
+  }
+  .lookup {
+    padding: 16px;
+  }
+  .actionRow > button {
+    flex-grow: 1;
+  }
+  .compare > section {
+    padding: 16px;
+  }
+}

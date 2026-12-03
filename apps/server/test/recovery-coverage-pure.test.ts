@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID}from'node:crypto';
+import {metadataOperationSupported,storageMetadataOperationSupported,operationDigest}from'../src/operation-recovery.js';
+import {recoverableMutation}from'../../web/src/api.js';
+test('G05 finite nonsecret admin and storage HTTP mappings; secrets and arbitrary suffixes never enroll',()=>{
+ const id=randomUUID();const cases:[string,string,string][]=[['POST','/api/v1/spaces','admin.space.create'],['POST','/api/v1/groups','admin.group.create'],['POST','/api/v1/tags','admin.tag.create'],['POST','/api/v1/tag-dimensions','admin.dimension.create'],['POST','/api/v1/storage-scans','storage.scan'],['POST','/api/v1/storage-imports','storage.import'],['POST','/api/v1/storage-transfers','storage.transfer'],['POST','/api/v1/storage-reconciliations','storage.reconcile'],['PUT','/api/v1/spaces/'+id+'/storage-binding','storage.binding:'+id],['POST','/api/v1/storage-scans/'+id+'/resume','storage.scan.resume:'+id],['PATCH','/api/v1/spaces/'+id,'admin.space.metadata:'+id]];
+ for(const [method,path,op]of cases){assert.equal(recoverableMutation(path,{},method)?.operation,op);assert.equal(metadataOperationSupported(op),true);}
+ for(const path of ['/api/v1/storage-connections','/api/v1/storage-connections/'+id+'/credential-revisions','/api/v1/storage-connections/'+id+'/test','/api/v1/auth/login','/api/v1/members','/api/v1/settings/mail-delivery'])assert.equal(recoverableMutation(path,{password:'never-store',session_token:'never-store'}),null,path);
+ for(const op of ['storage.credentials:'+id,'storage.connection.create','storage.scan.hack:'+id,'admin.group.delete:'+id,'storage.scan:'+id,'storage.purge:'+id,'content.file.not-a-route:'+id,'processing.queue:not-a-processor','tagging.plan:'+id+':secret','content.upload.part:'+id+':1:extra'])assert.equal(metadataOperationSupported(op),false,op);
+ assert.equal(storageMetadataOperationSupported('storage.scan'),true);assert.equal(storageMetadataOperationSupported('admin.group.create'),false);
+});
+test('G05 generated-input property: scope metadata is invariant under adding secret and body/title fields',()=>{
+ for(let i=0;i<100;i++){const space=randomUUID(),connection=randomUUID(),object=randomUUID(),base={space_id:space,connection_id:connection,object_ids:[object]};const raw={...base,name:'private title '+i,body:'private body '+i,password:randomUUID(),token:randomUUID(),secret_access_key:randomUUID()};const first=recoverableMutation('/api/v1/storage-imports',base),second=recoverableMutation('/api/v1/storage-imports',raw);assert.deepEqual(second,first);assert.deepEqual(second?.scope,{space_id:space,connection_id:connection,object_ids:[object]});assert.equal(JSON.stringify(second).includes('private'),false);assert.notEqual(operationDigest(base),operationDigest(raw));}
+});
+test('G05 scope lists are bounded, server—not truncation—is authority for real oversized bodies',()=>{const ids=Array.from({length:400},()=>randomUUID());const mapped=recoverableMutation('/api/v1/storage-imports',{object_ids:ids});assert.equal((mapped?.scope.object_ids as unknown[]).length,256);assert.ok(recoverableMutation('/api/v1/spaces/'+randomUUID(),{policy:{}},'PATCH')?.operation.startsWith('admin.space.governance:'));});

@@ -1,0 +1,13 @@
+import { build } from 'vite';
+import { writeFile, mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { parseProfiles, manifestFor } from './profiles.mjs';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const production = process.argv.includes('--production');
+const profiles = parseProfiles(process.env.EKG_EXTENSION_PROFILES, production);
+const define = { __EKG_PROFILES__:JSON.stringify(profiles), __BUILD_KIND__:JSON.stringify(production ? 'production' : 'development') };
+await build({root,configFile:false,base:'./',define,build:{outDir:'dist',emptyOutDir:true,target:'chrome120',sourcemap:false,rollupOptions:{input:{sidepanel:root+'sidepanel.html',options:root+'options.html'}}}});
+await build({root,configFile:false,define,build:{outDir:'dist',emptyOutDir:false,target:'chrome120',sourcemap:false,lib:{entry:root+'src/worker.ts',formats:['es'],fileName:()=> 'worker.js'}}});
+await mkdir(root+'dist',{recursive:true});
+await writeFile(root+'dist/manifest.json',JSON.stringify(manifestFor(profiles),null,2)+'\n');
+console.log('Load apps/extension/dist as an unpacked Chrome MV3 extension; not store-published. Build: '+(production?'production':'development'));

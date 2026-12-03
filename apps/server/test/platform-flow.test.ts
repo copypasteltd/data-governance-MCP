@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import pg from 'pg';
+import { randomUUID, randomBytes } from 'node:crypto';
+import { mkdtemp } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { buildApp } from '../src/app.js';
+import { passwordHash } from '../src/security.js';
+
+const enabled=Boolean(process.env.TEST_DATABASE_URL&&process.env.TEST_ADMIN_DATABASE_URL);
+test('real PG: platform creation, web sessions, RLS, tenant administration and revocation',{skip:!enabled},async()=>{
+ const admin=new pg.Pool({connectionString:process.env.TEST_ADMIN_DATABASE_URL});
+ const password='Synthetic-'+randomBytes(18).toString('base64url');
+ const accountId=randomUUID(); const suffix=randomUUID().slice(0,8);
+ const email='platform-'+suffix+'@test.invalid';
+ await admin.query('INSERT INTO accounts(id,email,name,password_hash,platform_admin) VALUES($1,$2,$3,$4,true)',[accountId,email,'测试平台管理员',await passwordHash(password)]);
+ const {app,ctx}=await buildApp({databaseUrl:process.env.TEST_DATABASE_URL!,dataDir:await mkdtemp(path.join(os.tmpdir(),'ekg-platform-')),publicUrl:'http://127.0.0.1:3000',jobEnabled:false});
+ await app.ready();
+ try{
+  const login=await app.inject({method:'POST',url:'/auth/login',payload:{email,password,platform:true}});
+  assert.equal(login.statusCode,200,login.body);const loginData=login.json().data;
+  const platformCookie=login.cookies.find(c=>c.name==='ekg_platform');assert.ok(platformCookie);
+  const platformHeaders={cookie:'ekg_platform='+platformCookie.value,'x-csrf-token':loginData.csrf_token,origin:'http://127.0.0.1:3000'};
+  const platformMe=await app.inject({url:'/platform-api/v1/me',headers:platformHeaders});assert.equal(platformMe.statusCode,200);
+  const noCsrf=await app.inject({method:'POST',url:'/platform-api/v1/tenants',headers:{cookie:platformHeaders.cookie},payload:{name:'bad',slug:'bad-'+suffix,admin_email:'none@test.invalid'}});assert.equal(noCsrf.statusCode,403);
+  const tenantEmail='admin-'+suffix+'@test.invalid';
+  const created=await app.inject({method:'POST',url:'/platform-api/v1/tenants',headers:platformHeaders,payload:{name:'合成测试企业',slug:'test-'+suffix,admin_email:tenantEmail,admin_name:'测试企业管理员',initial_password:password}});
+  assert.equal(created.statusCode,200,created.body);const tenantId=created.json().data.id;
+  const auth=await app.inject({method:'POST',url:'/auth/login',payload:{email:tenantEmail,password}});assert.equal(auth.statusCode,200,auth.body);const authData=auth.json().data;
+  const cookie=auth.cookies.find(c=>c.name==='ekg_session');assert.ok(cookie);
+  const headers={cookie:'ekg_session='+cookie.value,'x-csrf-token':authData.csrf_token,origin:'http://127.0.0.1:3000'};
+  const quota=await app.inject({method:'PATCH',url:'/platform-api/v1/tenants/'+tenantId,headers:platformHeaders,payload:{quota_bytes:1}});assert.equal(quota.statusCode,200,quota.body);assert.equal(quota.json().data.settings.storage_quota_bytes,1);
+  const targetBefore=await app.inject({url:'/api/v1/me/targets',headers});const targetId=targetBefore.json().data.spaces[0].id;
+  const overQuota=await app.inject({method:'POST',url:'/api/v1/ingest-plans',headers:{...headers,'idempotency-key':randomUUID()},payload:{space_id:targetId,items:[{client_item_id:'test',file_name:'test.txt',size_bytes:1,sha256:'a'.repeat(64),intent:'create',tag_ids:[]}]}});assert.equal(overQuota.statusCode,429,overQuota.body);
+  const budget=await app.inject({method:'PATCH',url:'/api/v1/settings/tenant',headers:{...headers,'idempotency-key':randomUUID()},payload:{storage_daily_bytes:1234}});assert.equal(budget.statusCode,200,budget.body);assert.equal(budget.json().data.settings.storage_limits.daily_bytes,1234);
+  const me=await app.inject({url:'/api/v1/me',headers});assert.equal(me.json().data.actor.tenant_id,tenantId);
+  const targets=await app.inject({url:'/api/v1/me/targets',headers});assert.equal(targets.statusCode,200,targets.body);assert.ok(Array.isArray(targets.json().data.spaces));assert.ok(targets.json().data.spaces.length);
+  const group=await app.inject({method:'POST',url:'/api/v1/groups',headers:{...headers,'idempotency-key':randomUUID()},payload:{name:'项目甲-'+suffix}});assert.equal(group.statusCode,200,group.body);const groupId=group.json().data.id;
+  const memberEmail='member-'+suffix+'@test.invalid';
+  const added=await app.inject({method:'POST',url:'/api/v1/members',headers,payload:{email:memberEmail,name:'合成员工',roles:['employee'],password}});assert.equal(added.statusCode,200,added.body);const member=added.json().data;
+  const unconfirmed=await app.inject({method:'POST',url:'/api/v1/groups/'+groupId+'/members',headers:{...headers,'idempotency-key':randomUUID()},payload:{account_id:member.account_id}});assert.equal(unconfirmed.statusCode,412,unconfirmed.body);assert.equal(unconfirmed.json().error.code,'POLICY_IMPACT_REQUIRED');
+  const preview=await app.inject({method:'POST',url:'/api/v1/rules/impact-plans',headers:{...headers,'idempotency-key':randomUUID()},payload:{target_type:'group',target_id:groupId,change:{account_id:member.account_id,operation:'add'},reason:'Approve exact project membership after current impact review'}});assert.equal(preview.statusCode,200,preview.body);const membershipImpact=preview.json().data;assert.equal(membershipImpact.impact.complete,true);assert.deepEqual(membershipImpact.before.account_ids,[]);assert.deepEqual(membershipImpact.after.account_ids,[member.account_id]);
+  const gm=await app.inject({method:'POST',url:'/api/v1/rule-impact-plans/'+membershipImpact.id+'/apply',headers:{...headers,'idempotency-key':randomUUID()},payload:{snapshot_digest:membershipImpact.snapshot_digest}});assert.equal(gm.statusCode,200,gm.body);
+  assert.equal((await admin.query('SELECT count(*)::int n FROM group_members WHERE tenant_id=$1 AND group_id=$2 AND account_id=$3',[tenantId,groupId,member.account_id])).rows[0].n,1);
+  const space=await app.inject({method:'POST',url:'/api/v1/spaces',headers:{...headers,'idempotency-key':randomUUID()},payload:{name:'项目甲资料',kind:'project',policy:{allow_groups:[groupId],actions:['read','write','download'],ai_allowed:false},description:'合成测试资料'}});assert.equal(space.statusCode,200,space.body);
+  const dims=await app.inject({method:'POST',url:'/api/v1/tag-dimensions',headers:{...headers,'idempotency-key':randomUUID()},payload:{name:'客户保密-'+suffix,kind:'security',operator:'ALL'}});assert.equal(dims.statusCode,200,dims.body);
+  const tag=await app.inject({method:'POST',url:'/api/v1/tags',headers:{...headers,'idempotency-key':randomUUID()},payload:{dimension_id:dims.json().data.id,name:'仅项目甲',allow_groups:[groupId],deny_groups:[]}});assert.equal(tag.statusCode,200,tag.body);
+  const memberLogin=await app.inject({method:'POST',url:'/auth/login',payload:{email:memberEmail,password}});assert.equal(memberLogin.statusCode,200,memberLogin.body);const mc=memberLogin.cookies.find(c=>c.name==='ekg_session')!;
+  const memberHeaders={cookie:'ekg_session='+mc.value,'x-csrf-token':memberLogin.json().data.csrf_token,origin:'http://127.0.0.1:3000'};
+  const denied=await app.inject({method:'POST',url:'/api/v1/groups',headers:memberHeaders,payload:{name:'越权组'}});assert.equal(denied.statusCode,403);
+  const memberTargets=await app.inject({url:'/api/v1/me/targets',headers:memberHeaders});assert.ok(memberTargets.json().data.spaces.some((s:any)=>s.id===space.json().data.id));
+  const rls=await ctx.pool.connect();try{await rls.query('BEGIN');await rls.query("SELECT set_config('ekg.tenant_id',$1,true)",[randomUUID()]);const own=await rls.query('SELECT id FROM spaces WHERE id=$1',[space.json().data.id]);assert.equal(own.rowCount,0);await rls.query('ROLLBACK');}finally{rls.release();}
+  const membership=(await admin.query('SELECT id FROM memberships WHERE tenant_id=$1 AND account_id=$2',[tenantId,member.account_id])).rows[0];
+  const stopped=await app.inject({method:'PATCH',url:'/api/v1/members/'+membership.id,headers:{...headers,'idempotency-key':randomUUID()},payload:{state:'disabled'}});assert.equal(stopped.statusCode,200,stopped.body);
+  const revoked=await app.inject({url:'/api/v1/me',headers:memberHeaders});assert.ok([401,403].includes(revoked.statusCode));
+  const logs=await app.inject({url:'/api/v1/audit-events',headers});assert.equal(logs.statusCode,200,logs.body);assert.ok(logs.json().data.items.some((e:any)=>e.action==='member.changed'));
+  const platformNoContent=await app.inject({url:'/api/v1/files',headers:platformHeaders});assert.equal(platformNoContent.statusCode,401);
+ }finally{await app.close();await admin.end();}
+});

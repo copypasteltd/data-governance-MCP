@@ -1,0 +1,63 @@
+# Native single-application systemd template. Review paths/account before installing.
+# Requires a dedicated non-login, non-root ekg account/group, Node 24 at /usr/bin/node,
+# full source/build at /opt/ekg, and app dependencies installed with the frozen lockfile.
+# /etc/ekg/ekg.env must contain runtime credentials only (no ADMIN/BACKUP/RESTORE DB URLs).
+# Key files are created/escrowed separately; this unit generates no secret and migrates no DB.
+# CF/reverse proxy, firewall and external ingress are user-managed. No TLS/entry service here.
+[Unit]
+Description=Enterprise Knowledge single Node application
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=ekg
+Group=ekg
+WorkingDirectory=/opt/ekg
+EnvironmentFile=/etc/ekg/ekg.env
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+Environment=DATA_DIR=/var/lib/ekg
+# A production configuration, installed pg, keys and writable directory must pass before start.
+ExecStartPre=/usr/bin/node /opt/ekg/scripts/preflight.mjs
+ExecStart=/usr/bin/node /opt/ekg/apps/server/dist/apps/server/src/main.js
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+KillMode=control-group
+TimeoutStopSec=90
+UMask=0077
+StateDirectory=ekg
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ReadWritePaths=/var/lib/ekg
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ekg
+# Not enabled here: MemoryDenyWriteExecute conflicts with Node/V8 JIT.
+# This unit starts no DB, ingress, proxy, certificate or worker daemon.
+# Linux native-strict source uses Landlock/seccomp plus an EXISTING delegated cgroup-v2 subtree.
+# This hardened generic unit does not delegate writable cgroups (ProtectControlGroups=true).
+# An operator-reviewed deployment-specific drop-in must provision/delegate controllers and exact
+# private parserIsolation.linux paths; the application never mounts or enables controllers.
+# Native Linux compile/runtime acceptance is not established by the Windows-host evidence.
+# Missing delegation/kernel/compiler fails NEEDS_NATIVE_ISOLATOR; never downgrade to node-permission.
+# Backup/restore run separately after explicitly stopping this and any other writers.
+
+[Install]
+WantedBy=multi-user.target

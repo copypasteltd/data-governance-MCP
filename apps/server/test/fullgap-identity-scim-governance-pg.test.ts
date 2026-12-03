@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {randomUUID,randomBytes}from'node:crypto';
+import{identityFixture}from'./repair-identity-fixture.test.js';import{registerEnterpriseIdentity}from'../src/enterprise-identity.js';import{sha256,secretToken}from'../src/security.js';
+test('SCIM cannot add group membership without exact current tenant admin approval',async()=>{
+ const f=await identityFixture();f.ctx.config.storageKey=randomBytes(32);await registerEnterpriseIdentity(f.ctx,{scimEnabled:true});const integration=randomUUID(),token=secretToken(),group=randomUUID(),resource=randomUUID();
+ try{await f.admin.query('INSERT INTO scim_integrations(id,tenant_id,service_account_id,token_hash,enabled)VALUES($1,$2,$3,$4,true)',[integration,f.tenant,f.subject,sha256(token)]);await f.admin.query('INSERT INTO groups(id,tenant_id,name)VALUES($1,$2,$3)',[group,f.tenant,'SCIM-group-'+group]);await f.admin.query("INSERT INTO scim_resources(id,tenant_id,integration_id,kind,external_id,group_id)VALUES($1,$2,$3,'Groups',$4,$5)",[resource,f.tenant,integration,'group-'+group,group]);
+ const result=await f.app.inject({method:'POST',url:'/scim/v2/Groups',headers:{authorization:'Bearer '+token},payload:{schemas:['urn:ietf:params:scim:schemas:core:2.0:Group'],externalId:'unapproved-'+group,displayName:'Unapproved group',members:[]}});assert.equal(result.statusCode,412,'even creation requires explicit integration-purpose plan, not bearer-as-admin');
+ }finally{await f.admin.query('DELETE FROM scim_resources WHERE integration_id=$1',[integration]);await f.admin.query('DELETE FROM scim_integrations WHERE id=$1',[integration]);await f.admin.query('DELETE FROM groups WHERE tenant_id=$1',[f.tenant]);await f.close();}
+});

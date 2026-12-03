@@ -1,0 +1,45 @@
+{
+  "name": "@ekg/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --import tsx --test test/*.test.ts",
+    "dev": "node --import tsx src/main.ts",
+    "start": "node --import tsx src/main.ts",
+    "migrate": "node --import tsx src/cli.ts migrate",
+    "bootstrap": "node --import tsx src/cli.ts bootstrap"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@ekg/contracts": "workspace:*",
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^11.1.0",
+    "@fastify/static": "11.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@smithy/node-http-handler": "^4.0.0",
+    "ali-oss": "^6.23.0",
+    "archiver": "7.0.1",
+    "csv-parse": "7.0.3",
+    "esbuild": "0.28.2",
+    "exceljs": "^4.4.0",
+    "fastify": "^5.6.0",
+    "jose": "^6.1.0",
+    "mammoth": "^1.11.0",
+    "nodemailer": "10.6.2",
+    "oidc-provider": "^9.16.0",
+    "otplib": "13.6.0",
+    "pdfjs-dist": "6.5.438",
+    "pg": "^8.16.3",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/ali-oss": "^6.23.0",
+    "@types/archiver": "7.0.0",
+    "@types/nodemailer": "8.0.2",
+    "@types/oidc-provider": "^9.0.0",
+    "@types/pg": "^8.15.5"
+  }
+}

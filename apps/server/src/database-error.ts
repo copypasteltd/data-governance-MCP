@@ -1,0 +1,2 @@
+/** Closed transport classification only. Never retries or asserts a mutation had no effects. */
+export function databaseCapacityFailure(value:unknown):{status:503;code:'DATABASE_BUSY';message:string;retryable:true}|null{if(!value||typeof value!=='object')return null;const code=(value as {code?:unknown}).code;if(typeof code!=='string'||!['57014','55P03','40P01','40001','53300','57P01','57P02','57P03'].includes(code))return null;return{status:503,code:'DATABASE_BUSY',message:'数据库当前繁忙，操作结果可能未知；请保留原幂等键先查询状态，不要换键重投。',retryable:true};}

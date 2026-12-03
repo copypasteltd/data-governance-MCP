@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID,randomBytes,createHash} from 'node:crypto';
+import {Readable} from 'node:stream';
+import pg from 'pg';
+import Fastify from 'fastify';
+import {transaction,audit} from '../src/db.js';
+import {ApiError} from '../src/types.js';
+import type {Context} from '../src/types.js';
+import type {Actor} from '@ekg/contracts';
+import {registerStorage} from '../src/storage/index.js';
+import {normalizeTarget,ownedPrefix} from '../src/storage/config.js';
+import {encryptCredentials} from '../src/storage/credentials.js';
+import {reserve} from '../src/storage/repository.js';
+const enabled=!!process.env.TEST_DATABASE_URL&&!!process.env.TEST_ADMIN_DATABASE_URL;
+const credentials={access_key_id:'TESTACCESS',secret_access_key:'synthetic-not-a-cloud-secret'};
+async function fixture(){
+ const owner=new pg.Pool({connectionString:process.env.TEST_ADMIN_DATABASE_URL,max:1,connectionTimeoutMillis:5000,statement_timeout:10000}),pool=new pg.Pool({connectionString:process.env.TEST_DATABASE_URL,max:3,connectionTimeoutMillis:5000,statement_timeout:10000}),app=Fastify({logger:false});
+ const actor:Actor={id:randomUUID(),tenant_id:randomUUID(),email:randomUUID()+'@example.invalid',name:'probe protocol',platform_admin:false,roles:['tenant_admin'],group_ids:[],session_id:randomUUID(),kind:'web',scopes:[]};
+ await owner.query('INSERT INTO accounts(id,email,name,password_hash) VALUES($1,$2,$3,$4)',[actor.id,actor.email,actor.name,'unusable']);await owner.query('INSERT INTO tenants(id,name,slug) VALUES($1,$2,$3)',[actor.tenant_id,'Probe fixture',randomUUID()]);await owner.query('INSERT INTO memberships(id,tenant_id,account_id,roles) VALUES($1,$2,$3,$4)',[randomUUID(),actor.tenant_id,actor.id,actor.roles]);
+ const key=randomBytes(32),ctx={app,pool,config:{storageKey:key,dataDir:'.runtime'},authenticate:async()=>actor,tx:transaction(pool),audit} as unknown as Context;
+ const bytes=randomBytes(32),sha256=createHash('sha256').update(bytes).digest('hex'),calls:string[]=[];
+ const adapter:any={target:{},async head(o:any){calls.push('head:'+o.key);return {key:o.key,size_bytes:bytes.length,etag:'"probe"',version_id:'fixed',metadata:{'ekg-sha256':sha256,'ekg-binding':reservation.binding_id}};},async openReadExact(o:any){calls.push('get:'+o.key);return {key:o.key,size_bytes:bytes.length,etag:'"probe"',version_id:'fixed',stream:Readable.from(bytes)};},async putNew(){calls.push('put');throw new ApiError(409,'SOURCE_CHANGED','exists');},async listPage(){calls.push('list');return {objects:[]};},async deleteOwned(){calls.push('delete');},close(){}};
+ const service=await registerStorage(ctx,{adapterFactory:async()=>adapter}),id=randomUUID(),t=normalizeTarget({provider:'s3',bucket:'probe-'+randomUUID(),region:'us-east-1',prefix:'p/',mode:'managed_readwrite'});
+ await ctx.tx(actor,db=>db.query('INSERT INTO storage_connections(id,tenant_id,name,provider,bucket,region,endpoint,prefix,mode,namespace_id,encrypted_credentials) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)',[id,actor.tenant_id,'Probe',t.provider,t.bucket,t.region,t.endpoint,t.prefix,t.mode,t.namespace_id,JSON.stringify(encryptCredentials(key,actor.tenant_id!,id,1,credentials))]));
+ let c:any={...t,id,tenant_id:actor.tenant_id,config_revision:1,credential_revision:1,state:'degraded',encrypted_credentials:encryptCredentials(key,actor.tenant_id!,id,1,credentials),capabilities:{}};
+ const reservation=await reserve(ctx,actor,c),probe={id:randomUUID(),key:ownedPrefix(t.prefix,reservation.binding_id)+'probes/'+randomUUID(),binding_id:reservation.binding_id,reservation_id:reservation.id,sha256,size_bytes:32,state:'unknown'};
+ await ctx.tx(actor,async db=>{await db.query("UPDATE storage_reservations SET state='unknown' WHERE tenant_id=$1 AND id=$2",[actor.tenant_id,reservation.id]);await db.query('UPDATE storage_connections SET capabilities=$3 WHERE tenant_id=$1 AND id=$2',[actor.tenant_id,id,JSON.stringify({probe})]);});c={...c,capabilities:{probe}};
+ return {owner,pool,app,ctx,actor,service,c,probe,reservation,calls,bytes,adapter,async close(){await app.close();await pool.end();await owner.end();}};
+}
+test('G11 native PG reconciles only old exact probe with bounded GET/hash and retains ownership',{skip:!enabled},async()=>{const f=await fixture();try{const roles=(await f.pool.query('SELECT rolsuper,rolbypassrls FROM pg_roles WHERE rolname=current_user')).rows[0];assert.equal(roles.rolsuper,false);assert.equal(roles.rolbypassrls,false);const result=await (f.service as any).reconcileProbe(f.actor,f.c);assert.equal(result.probe.state,'retained');assert.ok(f.calls.includes('get:'+f.probe.key));assert.equal(f.calls.filter(c=>c==='put').length,1);assert.ok(!f.calls.includes('delete'));const row=(await f.ctx.tx(f.actor,db=>db.query('SELECT state FROM storage_reservations WHERE tenant_id=$1 AND id=$2',[f.actor.tenant_id,f.reservation.id]))).rows[0];assert.equal(row.state,'active');}finally{await f.close();}});
+test('G11 wrong bytes or missing exact probe never release unknown reservation or create another key',{skip:!enabled},async()=>{const f=await fixture();try{f.adapter.openReadExact=async(o:any)=>({key:o.key,etag:'"probe"',version_id:'fixed',size_bytes:32,stream:Readable.from(randomBytes(32))});await assert.rejects((f.service as any).reconcileProbe(f.actor,f.c),(e:any)=>e.code==='INTEGRITY_MISMATCH');const row=(await f.ctx.tx(f.actor,db=>db.query('SELECT state FROM storage_reservations WHERE tenant_id=$1 AND id=$2',[f.actor.tenant_id,f.reservation.id]))).rows[0];assert.equal(row.state,'unknown');assert.ok(!f.calls.includes('put'));assert.ok(!f.calls.includes('delete'));}finally{await f.close();}});
+test('G11 revoked administrator cannot initiate cloud IO',{skip:!enabled},async()=>{const f=await fixture();try{await f.owner.query("UPDATE memberships SET roles='{}' WHERE tenant_id=$1 AND account_id=$2",[f.actor.tenant_id,f.actor.id]);await assert.rejects((f.service as any).reconcileProbe(f.actor,f.c),(e:any)=>e.code==='FORBIDDEN');assert.deepEqual(f.calls,[]);}finally{await f.close();}});

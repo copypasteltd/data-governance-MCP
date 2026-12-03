@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import ts from 'typescript';
+const source=await readFile(new URL('../src/operation-ledger.ts',import.meta.url),'utf8');
+const {outputText}=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2023,module:ts.ModuleKind.ESNext}});
+const {prepareDurableOperation,readOriginalOperation,reconcileOriginalOperation,operationPayloadDigest}=await import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
+test('G05 client prepare sends only digest/key/ref; canonical digest stable and secret body never persisted',async()=>{
+ const calls=[];
+ const client={request:async(path,options)=>{calls.push({path,options});return{data:{id:'op'}};}};
+ const body={password:'private-not-in-metadata',token:'one-time-private',roles:['employee']};
+ await prepareDurableOperation(client,{operation:'member.invitation',key:'opaque',body});
+ const sent=JSON.stringify(calls);
+ assert.equal(sent.includes(body.password),false);
+ assert.equal(sent.includes(body.token),false);
+ assert.equal(calls[0].options.body.payload_digest.length,64);
+ assert.equal(await operationPayloadDigest({a:1,b:2}),await operationPayloadDigest({b:2,a:1}));
+ assert.doesNotMatch(source,/setItem\(/);
+});
+test('G05 explicit read then reconcile does not replay mutation; stale context/confirmation blocks',async()=>{
+ const calls=[];
+ const id='99b3bdba-269e-4f32-b2dd-25899879101b';
+ const client={request:async(path,options)=>{calls.push({path,options});return{data:{id,current_context_digest:'f'.repeat(64),responsibility_allowed:true}};}};
+ const record=await readOriginalOperation(client,id);
+ await assert.rejects(reconcileOriginalOperation(client,record,'wrong'));
+ await assert.rejects(reconcileOriginalOperation(client,{...record,responsibility_allowed:false},id));
+ await reconcileOriginalOperation(client,record,id);
+ assert.equal(calls.length,2);
+ assert.equal(calls[1].path,'/api/v1/operations/'+id+'/reconcile');
+ assert.deepEqual(Object.keys(calls[1].options.body).sort(),['confirm_operation_id','observed_context_digest']);
+});

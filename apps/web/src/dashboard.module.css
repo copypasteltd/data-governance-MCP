@@ -1,0 +1,450 @@
+.shell {
+  min-height: 100dvh;
+  display: flex;
+}
+.sidebar {
+  background: #fff;
+  border-right: 1px solid var(--line);
+  width: 240px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 30;
+}
+.brand {
+  height: 89px;
+  display: flex;
+  align-items: center;
+  padding: 0 29px;
+  flex-shrink: 0;
+}
+.workspaceType {
+  font-size: 10px;
+  color: #698095;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 26px;
+  padding: 13px 0;
+  border-top: 1px solid #e8edf2;
+  letter-spacing: 0.04em;
+}
+.workspaceType > span {
+  width: 5px;
+  height: 5px;
+  background: var(--teal);
+  border-radius: 50%;
+}
+.sideNav {
+  overflow: auto;
+  flex: 1;
+  padding: 2px 14px 16px;
+}
+.sideNav > div {
+  margin: 17px 0;
+}
+.navHeading {
+  display: block;
+  font-size: 10px;
+  color: #8a99a8;
+  padding: 0 14px;
+  margin-bottom: 9px;
+  letter-spacing: 0.06em;
+}
+.sideNav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 41px;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #5f7185;
+  margin: 3px 0;
+  transition: background 150ms;
+}
+.sideNav a:hover {
+  background: #f2f6f8;
+  color: var(--navy);
+}
+.sideNav a[aria-current] {
+  background: #eaf4f3;
+  color: var(--teal);
+  font-weight: 650;
+  position: relative;
+}
+.sideNav a[aria-current]:before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 11px;
+  bottom: 11px;
+  width: 3px;
+  background: var(--teal);
+  border-radius: 0 3px 3px 0;
+}
+.sideBottom {
+  border-top: 1px solid var(--line);
+  margin: 0 24px;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 9px;
+  color: #91a0ad;
+}
+.sideBottom a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  margin-top: 7px;
+  color: #617b8d;
+  font-size: 11px;
+}
+.mainShell {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  min-width: 0;
+}
+.topbar {
+  min-height: 89px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 36px;
+  gap: 24px;
+}
+.tenantSelect {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.tenantSelect > span {
+  font-size: 10px;
+  color: #8492a3;
+  white-space: nowrap;
+}
+.tenantSelect select {
+  border: 0;
+  min-height: 42px;
+  max-width: 240px;
+  font-weight: 600;
+  font-size: 13px;
+  padding-left: 0;
+}
+.tenantLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.topActions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--slate);
+}
+.topActions > a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.userLink {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.userLink > span {
+  display: flex;
+  height: 34px;
+  width: 34px;
+  align-items: center;
+  justify-content: center;
+  background: #e6eff2;
+  border: 1px solid #d5e3e8;
+  border-radius: 9px;
+  color: #4a7883;
+  font-size: 13px;
+}
+.userLink > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 170px;
+}
+.userLink strong {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.userLink small {
+  font-size: 8px;
+  color: #8393a2;
+}
+.topActions > button {
+  min-height: 34px;
+  padding: 5px 10px;
+  font-size: 11px;
+}
+.menuButton {
+  display: none !important;
+}
+.main {
+  padding: 32px 36px 0;
+  max-width: 1680px;
+  margin: 0 auto;
+  min-height: calc(100dvh - 89px);
+}
+.workspaceFooter {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  color: #91a1b1;
+  font-size: 9px;
+  padding: 32px 0 24px;
+}
+.loginPage {
+  min-height: 100dvh;
+  background: #edf2f7;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 48px max(48px, calc((100vw - 1100px) / 2));
+  gap: 50px;
+  align-items: center;
+  position: relative;
+}
+.loginLogo {
+  position: absolute;
+  top: 42px;
+  left: max(48px, calc((100vw - 1100px) / 2));
+}
+.loginIntro > span,
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  color: var(--teal);
+}
+.loginIntro h1 {
+  font-size: 51px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+  margin: 24px 0;
+}
+.loginIntro p {
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.loginIntro > div {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  margin-top: 42px;
+  border-top: 1px solid #d6e1e9;
+  padding-top: 24px;
+  max-width: 280px;
+  color: #6d8a9c;
+}
+.loginForm {
+  max-width: 440px;
+  width: 100%;
+  justify-self: end;
+  padding: 36px;
+  border: 1px solid #dce5eb;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.loginForm h2 {
+  font-size: 25px;
+  font-weight: 600;
+  margin: -4px 0;
+}
+.loginForm > p {
+  color: var(--slate);
+  font-size: 12px;
+  margin: -10px 0 2px;
+}
+.loginForm > small {
+  color: #8493a3;
+  font-size: 10px;
+  text-align: center;
+}
+.loginAlternate {
+  font-size: 11px;
+  color: var(--teal);
+  text-align: center;
+}
+.contextPicker {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 32px;
+  gap: 24px;
+}
+.contextPicker h1 {
+  font-size: 26px;
+  margin: 0;
+}
+.contextPicker > p {
+  color: var(--slate);
+  font-size: 14px;
+  text-align: center;
+}
+.tenantCards {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+  width: 100%;
+}
+.tenantCards > button {
+  justify-content: space-between;
+}
+.backdrop {
+  display: none;
+}
+@media (max-width: 1200px) {
+  .sidebar {
+    width: 216px;
+  }
+  .mainShell {
+    margin-left: 216px;
+    width: calc(100% - 216px);
+  }
+  .topbar {
+    padding: 15px 24px;
+  }
+  .topActions {
+    gap: 14px;
+  }
+  .topActions .userLink > div {
+    display: none;
+  }
+  .main {
+    padding: 28px 24px 0;
+  }
+}
+@media (max-width: 850px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 240px;
+    transition: transform 180ms;
+  }
+  .sidebarOpen {
+    transform: none;
+  }
+  .mainShell {
+    margin-left: 0;
+    width: 100%;
+  }
+  .menuButton {
+    display: inline-flex !important;
+    padding: 8px !important;
+    min-width: 40px !important;
+  }
+  .topbar {
+    min-height: 72px;
+    padding: 12px 20px;
+    gap: 12px;
+  }
+  .topActions {
+    gap: 12px;
+  }
+  .topActions > a:not(.userLink) {
+    display: none;
+  }
+  .tenantSelect {
+    flex: 1;
+  }
+  .tenantSelect > span {
+    display: none;
+  }
+  .tenantSelect select {
+    max-width: 220px;
+  }
+  .topActions > button {
+    font-size: 10px;
+  }
+  .main {
+    padding: 24px 20px 0;
+  }
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #10263c55;
+    border: 0;
+    z-index: 25;
+  }
+  .loginPage {
+    padding: 110px 24px 48px;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .loginLogo {
+    top: 28px;
+    left: 24px;
+  }
+  .loginIntro h1 {
+    font-size: 35px;
+    line-height: 1.35;
+    margin: 14px 0;
+  }
+  .loginIntro h1 br {
+    display: none;
+  }
+  .loginIntro p,
+  .loginIntro > div {
+    display: none;
+  }
+  .loginForm {
+    justify-self: center;
+    max-width: 540px;
+    padding: 28px;
+  }
+  .loginIntro {
+    max-width: 540px;
+    width: 100%;
+    justify-self: center;
+  }
+}
+@media (max-width: 500px) {
+  .tenantSelect select {
+    max-width: 165px;
+  }
+  .topActions {
+    gap: 6px;
+  }
+  .main {
+    padding: 22px 16px 0;
+  }
+  .topbar {
+    padding: 12px 14px;
+  }
+  .workspaceFooter {
+    flex-direction: column;
+    gap: 6px;
+    padding: 26px 0;
+  }
+  .userLink > span {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "source_version": "v2.16-partial",
+  "archive_sha256": "8794635dec4b70332e2063fa6835f59ea82a13897c34247a97e4e6a426dc2ea0",
+  "source_files": 617,
+  "production_acceptance": "PARTIAL:31 targeted tests21pass9fail1cancel; finite16unit1realPGfaultpass. Do not claimcomplete.",
+  "external_cloud_model_Linux_production_acceptance": "not completed"
+}

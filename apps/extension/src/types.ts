@@ -1,0 +1,11 @@
+export type Profile={id:string;label:string;publicBase:string;clientId:string};
+export type Me={actor:{id:string;name:string;email:string;tenant_id:string|null;roles:string[]};tenants:{id:string;name:string}[]};
+export type Target={id:string;name:string;kind?:string};
+export type PlanItem={id:string;client_item_id:string;file_name:string;size_bytes:number;sha256:string;intent:'create'|'update';file_id?:string;base_version_id?:string;source_url?:string;tag_ids:string[];owner_id?:string};
+export type Plan={id:string;space_id:string;revision:number;snapshot_revision:number;payload_digest:string;expires_at?:string;items:PlanItem[]};
+export type Upload={id:string;plan_id:string;item_id?:string;client_item_id?:string;part_size:number;expires_at:string;plan_revision:number;plan_digest:string;parts:{part_number:number;sha256:string;size_bytes:number}[];candidate_id?:string|null;submission_id?:string|null;state?:string};
+export type Capture={id:string;title:string;source_url:string;mode:'selection'|'page';byte_length:number;partial:boolean;text:string};
+export type SearchItem={id:string;title:string;version_id:string;snippet:string;citation:{uri:string;label?:string}};
+export type Status={profileId:string;generation:number;authenticated:boolean;me:Me|null;targets:Target[];expiresAt:number|null;capture:Omit<Capture,'text'>|null;plan_recovery:{id:string;revision:number;space_id:string}[];recovery:Omit<Recovery,'create_key'|'complete_key'|'commit_key'>[]};
+export type Recovery={profile_id:string;actor_id:string;tenant_id:string;plan_id:string;space_id:string;plan_digest:string;item_id:string;snapshot_revision:number;upload_id:string;client_item_id:string;file_name:string;size_bytes:number;sha256:string;part_size:number;lease_expires_at:string;create_key:string;complete_key:string;commit_key:string};
+export type BrokerReply<T>={ok:true;data:T}|{ok:false;error:{code:string;message:string;request_id?:string}};

@@ -1,0 +1,11 @@
+export const extensionId='a'.repeat(32);
+export const root='chrome-extension://'+extensionId+'/';
+export const sourceUrl='https://docs.example.invalid/guide';
+export const platform=['https://knowledge.example.invalid','http://127.0.0.1:3000'];
+export const id='11111111-1111-4111-8111-111111111111';
+export const version='22222222-2222-4222-8222-222222222222';
+export const nonce='A'.repeat(43);
+export const ui={v:1,nonce,generation:7};
+export const content={v:1,injection_id:id,generation:7};
+export const sender={id:extensionId,tab:{id:3},frameId:0,documentId:'native-document-id',url:sourceUrl};
+export const fixtureNote='All domains, IDs, hashes and tokens in tests are synthetic fixtures, never real credentials.';

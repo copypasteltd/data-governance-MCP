@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{passwordHash,verifyPassword,validatePassword,sha256}from'../src/security.js';import{canonical}from'../src/db.js';
+test('password hash roundtrip and unique salt',async()=>{const p='Strong local test 229!';const a=await passwordHash(p),b=await passwordHash(p);assert.notEqual(a,b);assert.equal(await verifyPassword(p,a),true);assert.equal(await verifyPassword(p+'x',a),false);assert.equal(await verifyPassword(p,'bad-format'),false);});
+test('canonical payload stable across object insertion order',()=>{for(let i=0;i<100;i++){assert.equal(canonical({a:i,b:{x:2,y:[3,4]}}),canonical({b:{y:[3,4],x:2},a:i}));assert.equal(sha256(canonical({a:i})),sha256(canonical({a:i})));}});
+test('password policy refuses short and repeated passwords',()=>{assert.equal(validatePassword('short'),false);assert.equal(validatePassword('aaaaaaaaaaaaaaaa'),false);assert.equal(validatePassword('Good initial 629!'),true);});

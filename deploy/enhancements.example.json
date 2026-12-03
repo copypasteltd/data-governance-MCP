@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "identity": {
+    "mfaEnabled": false,
+    "ssoEnabled": false,
+    "scimEnabled": false,
+    "trustedProviders": []
+  },
+  "mail": {
+    "endpoints": []
+  },
+  "processing": {
+    "roots": {},
+    "virusEndpoints": {}
+  },
+  "parserIsolation": {
+    "mode": "native-strict",
+    "rssMb": 384,
+    "commitMb": 768,
+    "cpuMs": 30000,
+    "maxHandles": 512
+  },
+  "storage": {
+    "endpointProfiles": []
+  }
+}

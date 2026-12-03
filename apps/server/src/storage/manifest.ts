@@ -1,0 +1,5 @@
+import { createHash } from 'node:crypto';
+import type { Row } from './model.js';
+function canonical(value:unknown):string {if(value===null||typeof value!=='object')return JSON.stringify(value);if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';const object=value as Row;return '{'+Object.keys(object).sort().map(k=>JSON.stringify(k)+':'+canonical(object[k])).join(',')+'}';}
+export function storageDigest(value:unknown) {return createHash('sha256').update(canonical(value)).digest('hex');}
+export function transferDigest(manifest:Row[]) {return storageDigest(manifest.map(item=>({version_id:item.version_id,candidate_id:item.candidate_id,source_file_id:item.source_file_id,source_file_revision:item.source_file_revision,source_snapshot_revision:item.source_snapshot_revision,source_sha256:item.source_sha256,source_locator_digest:item.source_locator_digest,target_binding_id:item.target_binding_id,target_binding_revision:item.target_binding_revision,target_config_revision:item.target_config_revision,size_bytes:item.size_bytes})));}

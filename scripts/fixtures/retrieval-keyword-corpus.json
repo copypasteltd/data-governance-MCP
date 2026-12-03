@@ -1,0 +1,322 @@
+{
+  "schema": "ekg-keyword-golden-corpus/v1",
+  "scope": "Synthetic deterministic Chinese/English/mixed business keywords; not a representative enterprise corpus, semantic/synonym/translation quality or confirmed Q_search/Q_citation threshold. Corpus frozen before running retrieval.",
+  "documents": [
+    {
+      "key": "leave",
+      "title": "2026休假办理手册.txt",
+      "lines": [
+        "人事办理范围与流程说明。",
+        "资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。资料整理背景。年假结转应在三月三十一日前由员工本人申请，最多五天。",
+        "跨年记录必须经过本企业审核。"
+      ]
+    },
+    {
+      "key": "expense",
+      "title": "差旅费用说明.txt",
+      "lines": [
+        "费用政策适用于本企业正式员工。",
+        "报销材料包括发票、订单与审批单。",
+        "差旅报销应在返程后三十天内提交，逾期需说明原因。"
+      ]
+    },
+    {
+      "key": "access",
+      "title": "账号访问治理.txt",
+      "lines": [
+        "员工入职先分配最小权限。",
+        "访问复核每季度进行一次，负责人应核对在岗状态。",
+        "离职停用优先于资料交接。"
+      ]
+    },
+    {
+      "key": "retention",
+      "title": "数据保留说明.txt",
+      "lines": [
+        "Data retention / 数据保留：审计证据保留三年，合法冻结优先。",
+        "Retention policy does not authorize deletion of source buckets."
+      ]
+    },
+    {
+      "key": "backup",
+      "title": "备份恢复记录.txt",
+      "lines": [
+        "备份一致点必须同时覆盖数据库和文件。",
+        "恢复演练应记录RPO与RTO，不把PG备份冒充源桶备份。"
+      ]
+    },
+    {
+      "key": "literal_underscore",
+      "title": "预算标签说明.txt",
+      "lines": [
+        "项目标识预算_2026仅指该确切项目；下划线不是通配符。"
+      ]
+    },
+    {
+      "key": "literal_percent",
+      "title": "增长计划.txt",
+      "lines": [
+        "增长100%是目标说明，不是搜索通配符。"
+      ]
+    },
+    {
+      "key": "literal_slash",
+      "title": "目录命名说明.txt",
+      "lines": [
+        "资料\\归档表示保留反斜线的示例名称，不是本机路径。"
+      ]
+    },
+    {
+      "key": "en_leave",
+      "title": "Employee handbook.txt",
+      "lines": [
+        "Annual leave carry-over needs approval before 31 March.",
+        "The maximum carry-over is five days."
+      ]
+    },
+    {
+      "key": "en_review",
+      "title": "Access governance.txt",
+      "lines": [
+        "Quarterly access review verifies current staff membership.",
+        "No reviewer receives unrestricted access."
+      ]
+    },
+    {
+      "key": "title_only",
+      "title": "印章借用登记指南.txt",
+      "lines": [
+        "流程应填写借用人、用途和归还时间。"
+      ]
+    },
+    {
+      "key": "knowledge",
+      "resource_type": "knowledge_entry",
+      "title": "服务故障响应",
+      "lines": [
+        "事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。事件处理说明。故障升级由当班负责人完成，禁止把日志秘密复制到公开工单。"
+      ]
+    },
+    {
+      "key": "noise1",
+      "title": "培训安排.txt",
+      "lines": [
+        "培训报名在六月结束，会议地点由通知确认。"
+      ]
+    },
+    {
+      "key": "noise2",
+      "title": "设备借用.txt",
+      "lines": [
+        "设备归还需记录资产编号，外借不转移所有权。"
+      ]
+    },
+    {
+      "key": "deny",
+      "visibility": "denied",
+      "title": "隐藏的年假结转秘密标题.txt",
+      "lines": [
+        "年假结转 隐藏标记不得向普通阅读者披露。"
+      ]
+    },
+    {
+      "key": "pending",
+      "visibility": "pending",
+      "title": "年假结转尚未审批.txt",
+      "lines": [
+        "年假结转 待审草稿不属于正式搜索。"
+      ]
+    },
+    {
+      "key": "foreign",
+      "visibility": "foreign",
+      "title": "他企业年假结转.txt",
+      "lines": [
+        "年假结转 跨企业资料不可披露。"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "zh-long-line",
+      "query": "年假结转",
+      "expected": [
+        "leave"
+      ],
+      "fragment": "年假结转应在三月三十一日前",
+      "locator": {
+        "type": "line",
+        "start": 2,
+        "end": 2
+      },
+      "snippet_contains_query": true
+    },
+    {
+      "id": "zh-line3",
+      "query": "差旅报销",
+      "expected": [
+        "expense"
+      ],
+      "fragment": "差旅报销应在返程后三十天内",
+      "locator": {
+        "type": "line",
+        "start": 3,
+        "end": 3
+      }
+    },
+    {
+      "id": "zh-governance",
+      "query": "访问复核",
+      "expected": [
+        "access"
+      ],
+      "fragment": "访问复核每季度进行一次",
+      "locator": {
+        "type": "line",
+        "start": 2,
+        "end": 2
+      }
+    },
+    {
+      "id": "mixed-cn",
+      "query": "数据保留",
+      "expected": [
+        "retention"
+      ],
+      "fragment": "Data retention / 数据保留",
+      "locator": {
+        "type": "line",
+        "start": 1,
+        "end": 1
+      }
+    },
+    {
+      "id": "mixed-en",
+      "query": "Data retention",
+      "expected": [
+        "retention"
+      ],
+      "fragment": "Data retention / 数据保留",
+      "locator": {
+        "type": "line",
+        "start": 1,
+        "end": 1
+      }
+    },
+    {
+      "id": "zh-backup",
+      "query": "恢复演练",
+      "expected": [
+        "backup"
+      ],
+      "fragment": "恢复演练应记录RPO与RTO",
+      "locator": {
+        "type": "line",
+        "start": 2,
+        "end": 2
+      }
+    },
+    {
+      "id": "literal-underscore",
+      "query": "预算_2026",
+      "expected": [
+        "literal_underscore"
+      ],
+      "fragment": "项目标识预算_2026",
+      "locator": {
+        "type": "line",
+        "start": 1,
+        "end": 1
+      }
+    },
+    {
+      "id": "literal-percent",
+      "query": "增长100%",
+      "expected": [
+        "literal_percent"
+      ],
+      "fragment": "增长100%是目标",
+      "locator": {
+        "type": "line",
+        "start": 1,
+        "end": 1
+      }
+    },
+    {
+      "id": "literal-backslash",
+      "query": "资料\\归档",
+      "expected": [
+        "literal_slash"
+      ],
+      "fragment": "资料\\归档表示保留反斜线",
+      "locator": {
+        "type": "line",
+        "start": 1,
+        "end": 1
+      }
+    },
+    {
+      "id": "en-keyword",
+      "query": "carry-over",
+      "expected": [
+        "en_leave"
+      ],
+      "fragment": "Annual leave carry-over",
+      "locator": {
+        "type": "line",
+        "start": 1,
+        "end": 1
+      }
+    },
+    {
+      "id": "en-case",
+      "query": "QUARTERLY ACCESS REVIEW",
+      "expected": [
+        "en_review"
+      ],
+      "fragment": "Quarterly access review",
+      "locator": {
+        "type": "line",
+        "start": 1,
+        "end": 1
+      }
+    },
+    {
+      "id": "name-keyword",
+      "query": "印章借用",
+      "expected": [
+        "title_only"
+      ],
+      "fragment": "流程应填写借用人",
+      "locator": {
+        "type": "line",
+        "start": 1,
+        "end": 1
+      }
+    },
+    {
+      "id": "knowledge",
+      "query": "故障升级",
+      "expected": [
+        "knowledge"
+      ],
+      "fragment": "故障升级由当班负责人完成",
+      "locator": {
+        "type": "section",
+        "section": "section-0"
+      },
+      "snippet_contains_query": true
+    },
+    {
+      "id": "literal-none",
+      "query": "不存在的关键词零样本",
+      "expected": []
+    },
+    {
+      "id": "en-not-translation",
+      "query": "disaster insurance",
+      "expected": [],
+      "note": "Keyword mode must not claim translation or semantic recall."
+    }
+  ]
+}

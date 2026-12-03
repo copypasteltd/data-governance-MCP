@@ -1,0 +1,34 @@
+{
+  "name": "enterprise-knowledge-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:storage-acceptance": "node --import tsx --test --test-concurrency=1 scripts/acceptance-storage-*.test.mjs",
+    "test:storage-process": "node scripts/acceptance-storage-process.mjs",
+    "test:retrieval-acceptance": "node scripts/acceptance-retrieval.mjs",
+    "test:semantic-citation-acceptance": "node scripts/acceptance-semantic.mjs",
+    "test:multisource-acceptance": "node scripts/acceptance-multisource.mjs",
+    "test:local-purge-acceptance": "node scripts/acceptance-local-purge.mjs",
+    "test:purge-derivatives-acceptance": "node scripts/acceptance-purge-derivatives.mjs",
+    "test:batch-lifetime-acceptance": "node scripts/acceptance-batch-lifetime.mjs",
+    "dev": "node --import tsx apps/server/src/main.ts",
+    "migrate": "node --import tsx apps/server/src/cli.ts migrate",
+    "bootstrap": "node --import tsx apps/server/src/cli.ts bootstrap",
+    "register-client": "node --import tsx apps/server/src/cli.ts register-client",
+    "start": "node apps/server/dist/apps/server/src/main.js"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "tsx": "^4.21.0",
+    "@types/node": "^24.0.0",
+    "@playwright/test": "^1.57.0"
+  }
+}

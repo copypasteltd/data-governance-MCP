@@ -1,0 +1,1 @@
+import{buildApp}from'./app.js';const{app,ctx}=await buildApp();await app.listen({host:ctx.config.host,port:ctx.config.port});for(const sig of ['SIGINT','SIGTERM']as const)process.on(sig,()=>{void app.close().then(()=>process.exit(0));});

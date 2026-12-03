@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import ts from "typescript";
+const source=await readFile(new URL("../src/pages/profile.tsx",import.meta.url),"utf8");
+const a=source.indexOf("// IDENTITY_REVOKE_START"),b=source.indexOf("// IDENTITY_REVOKE_END");
+assert.ok(a>=0&&b>a,"profile must use the actual independently testable revoke reconciler");
+const {outputText}=ts.transpileModule(source.slice(a,b),{compilerOptions:{target:ts.ScriptTarget.ES2023,module:ts.ModuleKind.ESNext}});
+const {reconcileRevocation,identityState}=await import("data:text/javascript;base64,"+Buffer.from(outputText).toString("base64"));
+test("state is derived from actual revoked/expiry metadata, never assumed active",()=>{assert.equal(identityState({}),"unknown");assert.equal(identityState({revoked_at:"2026-01-01",expires_at:"2028-01-01"}),"revoked");assert.equal(identityState({expires_at:"2000-01-01"}),"expired");});
+test("unknown revocation queries original id before any resend and keeps same key",async()=>{const calls=[];const item={id:"grant-a",key:"stable-key",state:"unknown"};const result=await reconcileRevocation(item,{query:async id=>{calls.push("get:"+id);return {state:"revoked"};},revoke:async()=>{throw new Error("must not resend");}});assert.equal(result.state,"success");assert.deepEqual(calls,["get:grant-a"]);assert.equal(result.key,item.key);});
+test("hidden/404 result remains unknown and never becomes fake success",async()=>{let called=false;const result=await reconcileRevocation({id:"same-id",key:"same-key",state:"unknown"},{query:async()=>{throw Object.assign(new Error("unavailable"),{status:404});},revoke:async()=>{called=true;}});assert.equal(result.state,"unknown");assert.equal(called,false);});

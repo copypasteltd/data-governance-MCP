@@ -1,0 +1,12 @@
+import { z } from 'zod';
+const uuid=z.string().uuid();
+const day=z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(v=>!Number.isNaN(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v);
+export const scheduleSpecSchema=z.object({frequency:z.enum(['once','daily','weekly']),timezone:z.string().min(1).max(80).refine(v=>{try{new Intl.DateTimeFormat('en',{timeZone:v});return true;}catch{return false;}},'IANA timezone required'),local_time:z.string().regex(/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/),start_date:day,end_date:day,max_occurrences:z.number().int().min(1).max(366),weekdays:z.array(z.number().int().min(0).max(6)).min(1).max(7).optional()}).strict().superRefine((s,c)=>{const days=(Date.parse(s.end_date)-Date.parse(s.start_date))/86400000;if(days<0||days>366)c.addIssue({code:'custom',message:'Finite schedule requires 0–366 day window'});if(s.frequency==='weekly'&&!s.weekdays?.length)c.addIssue({code:'custom',message:'Weekly schedule requires weekdays'});if(s.frequency==='once'&&(s.start_date!==s.end_date||s.max_occurrences!==1))c.addIssue({code:'custom',message:'Once requires one local date and occurrence'});});
+export type ScheduleSpec=z.infer<typeof scheduleSpecSchema>;
+export const archiveRefSchema=z.object({version_id:uuid,snapshot_revision:z.number().int().positive(),sha256:z.string().regex(/^[a-f0-9]{64}$/)}).strict();
+export const archiveScheduleSchema=z.object({target_space_id:uuid,references:z.array(archiveRefSchema).min(1).max(10),spec:scheduleSpecSchema}).strict();
+export const archiveConfirmationSchema=z.object({rule_hash:z.string().regex(/^[a-f0-9]{64}$/),authorization_hash:z.string().regex(/^[a-f0-9]{64}$/)}).strict();
+export const archiveCreateSchema=z.object({schedule:archiveScheduleSchema,confirmation:archiveConfirmationSchema}).strict();
+export const ALERT_METRICS=['audit_count','read_spike','denial','client_anomaly','backlog','audit_tail_age'] as const;
+export const alertRuleSchema=z.object({metric:z.enum(ALERT_METRICS),threshold:z.number().int().min(1).max(1000000),window_seconds:z.number().int().min(60).max(86400),recipients:z.object({roles:z.array(z.enum(['tenant_admin','operator','auditor'])).max(3),group_ids:z.array(uuid).max(10)}).strict().refine(v=>v.roles.length+v.group_ids.length>0,'At least one recipient selector required')}).strict();
+export type AlertRule=z.infer<typeof alertRuleSchema>;

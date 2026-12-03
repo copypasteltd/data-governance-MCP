@@ -1,0 +1,21 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { createReadStream } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+const run = promisify(execFile);
+const root = path.resolve('.runtime/native-pg-clients');
+const filename = 'postgresql-17.11-5-windows-x64-binaries.zip';
+const url = 'https://get.enterprisedb.com/postgresql/' + filename;
+// Published by EnterpriseDB on its installer issue tracker, not a locally computed expected value.
+const expected = '80379b2c04d51c30225532e0ae04509899141e9957ed096fe749d7fd9df8f82f';
+await fs.mkdir(root, { recursive: true });
+const archive = path.join(root, filename);
+await run('C:/Windows/System32/curl.exe', ['--fail', '--location', '--proto', '=https', '--proto-redir', '=https', '--connect-timeout', '20', '--max-time', '600', '--output', archive, url], { timeout: 620000, maxBuffer: 20000 });
+const h = createHash('sha256'); for await (const chunk of createReadStream(archive)) h.update(chunk);
+const actual = h.digest('hex');
+if (actual !== expected) throw new Error('Official archive checksum mismatch; nothing extracted/executed');
+await fs.writeFile(path.join(root, 'source-manifest.json'), JSON.stringify({url, expected_sha256: expected, actual_sha256: actual, checksum_source:'https://github.com/EnterpriseDB/edb-installers/issues/731', verified_at:new Date().toISOString()}, null, 2));
+await run('C:/Windows/System32/tar.exe', ['-xf', filename, 'pgsql/bin', 'pgsql/lib'], { cwd: root, timeout: 120000, maxBuffer: 10000 });
+console.log(JSON.stringify({ verified: true, version:'17.11-5', location:'.runtime/native-pg-clients/pgsql/bin', sha256:actual }));
