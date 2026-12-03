@@ -2,7 +2,7 @@
   "schema": "data-governance-perspective/v1",
   "branch": "app",
   "source_branch": "main",
-  "source_commit": "d1596f9da33a22e2119925eae844a44f14b4ca2a",
+  "source_commit": "988c3f7366db855f3f687b158d700931c886b796",
   "full_source_tree": true,
   "entry": "guides/app/README.md",
   "same_deployment": true
