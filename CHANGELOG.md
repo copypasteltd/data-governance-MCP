@@ -16,6 +16,10 @@
 - APP／ADMIN 为同一 Web 构建，MV3 扩展单独构建；演示媒体使用合成数据并注明认证状态与验收边界。
 - 本条为发布内容说明，不单凭记录证明远端推送、生产部署或验收完成。
 
+- 本次已生成13张真实合成页面截图、4段WebM、4段GIF；另附70条去除正文/凭据/查询串的响应元数据。采用最高2fps采样，时序不作为性能证据。
+- Archify四个门通过；Draw.io XML与有限SVG、Mermaid甘特图已配套，主代理核对三种预览。保留早期生成回执，最终结论见[图表验证摘要](<docs/diagrams/validation-summary.json>)。
+- 六个分支已采用原子非强推发布并读回核对；[发布脚本](<scripts/publication-branches.mjs>)和[检查脚本](<scripts/publication-check.mjs>)供后续同步更新。
+
 ## v2.16 · 同模块批量包生命周期守卫
 
 在同一 JavaScript isolate／已加载模块实例中，以规范化 dataDir、tenant 和 batch key 阻止直接等待回调及事务尾部尚未结束时的同 key 重入。异常与 commit／rollback／连接释放期仍保留所有权，结束后释放。

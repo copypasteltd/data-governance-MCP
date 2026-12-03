@@ -1,0 +1,66 @@
+{
+  "schema": "data-governance-diagram-integrity/v1",
+  "basis": "Canonical LF text as committed by .gitattributes; PNG raw bytes. Initial renderer-receipt hashes are historical authoring bytes before Git EOL normalization.",
+  "files": [
+    {
+      "path": "architecture-preview.png",
+      "bytes": 151405,
+      "sha256": "c45697db28db8db9e34a8465fa21f29e1c53d3eac9d176490abe572e4a719f95"
+    },
+    {
+      "path": "architecture.drawio",
+      "bytes": 31596,
+      "sha256": "57354107ada4138234bafd6edbc0f67017a6de3271f35b6af5c2c9f7b5efba25"
+    },
+    {
+      "path": "architecture.ir.json",
+      "bytes": 18150,
+      "sha256": "4dcc78fc5ee5c7feb56f22910b098a189ec3f4de5803d6017303517760accc77"
+    },
+    {
+      "path": "architecture.svg",
+      "bytes": 10843,
+      "sha256": "ce0f34f0bca5f83fc07f74cd97998b1e6ae7d1180ec20ed4c529da12f4cf40b7"
+    },
+    {
+      "path": "drawio-preview.png",
+      "bytes": 177720,
+      "sha256": "2988c6e57f8b98554fb834c851051ad48412f9e668cf1bf23444677b304896a9"
+    },
+    {
+      "path": "interactive-architecture.candidate.json",
+      "bytes": 7022,
+      "sha256": "ed4b6f60f63f38cc127cde7078e4d58cbd24b52b55117fc79a31cc492d6126a6"
+    },
+    {
+      "path": "interactive-architecture.html",
+      "bytes": 847192,
+      "sha256": "182a0ce07271fa57ef54b5b63c74f55a39f9583367e4d4fe140c8eb888e333a0"
+    },
+    {
+      "path": "publication-estimate.ics",
+      "bytes": 4671,
+      "sha256": "69b09f64545d4535a8de54bee30def1f233fae36065de6853e605650a778e75e"
+    },
+    {
+      "path": "roadmap-preview.png",
+      "bytes": 65939,
+      "sha256": "652f2450fd23f7b7dfdec3459b1fa9ccfec004887d8f358b4e70d77025700cd3"
+    },
+    {
+      "path": "roadmap-resolved.json",
+      "bytes": 3555,
+      "sha256": "8fbe753addbacc9a32c46e50dca984cb985da5b17606e19ff7320a8f3da45e8c"
+    },
+    {
+      "path": "roadmap.mmd",
+      "bytes": 1233,
+      "sha256": "5f2c32c4789e0caca282ec43c150e088555ac7c2fef0cb158ae086aeb4d872fe"
+    },
+    {
+      "path": "roadmap.svg",
+      "bytes": 15975,
+      "sha256": "6c74db7b8ee08809b887e688e4d40c079c88a7c58ca46995390756e5cb715f5d"
+    }
+  ]
+}

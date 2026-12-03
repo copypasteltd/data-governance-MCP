@@ -16,6 +16,10 @@ Record future authorized changes here with affected behavior/protocols, migratio
 - APP/ADMIN share one Web build; the MV3 extension builds separately. Media uses synthetic data with authentication and acceptance limitations stated.
 - This entry describes publication content and does not by itself prove a remote push, production deployment or accepted release.
 
+- Added13actual synthetic UI screenshots,4WebM and4GIF walkthroughs plus70sanitized response metadata entries. Sampling is up to2fps; timing is not performance evidence.
+- All four Archify gates passed. Editable Draw.io XML/limited SVG and a Mermaid-rendered estimated Gantt are included; root inspected all three previews. Initial authoring receipts remain historical; see [final diagram verification](<docs/diagrams/validation-summary.json>).
+- All six branches were published with atomic non-force pushes and remote readback. [Publication](<scripts/publication-branches.mjs>) and [checks](<scripts/publication-check.mjs>) support future synchronized updates.
+
 ## v2.16 · Same module batch lifetime guard
 
 Within one JavaScript isolate and loaded module instance, a normalized dataDir/tenant/batch key prevents same-key re-entry while the directly awaited callback and transaction tail remain unsettled. Ownership persists through errors and commit/rollback/connection release, then is released.
